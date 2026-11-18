@@ -99,6 +99,32 @@ macro_rules! resource_id {
 
 resource_id!(SessionId, "session:");
 resource_id!(BlockId, "block:");
+resource_id!(ClientId, "client:");
+
+/// The secret a client presents to be recognised after its connection drops.
+///
+/// Opaque and deliberately not a string: it has no `Display`, `Serialize` or `AsRef<str>`, and
+/// `Debug` prints a placeholder, so it cannot reach logs or JSON by accident. Reading the value
+/// takes an explicit [`ReconnectToken::expose`].
+#[derive(Clone, PartialEq, Eq)]
+pub struct ReconnectToken(String);
+
+impl ReconnectToken {
+    pub fn new(value: impl Into<String>) -> Self {
+        Self(value.into())
+    }
+
+    /// The raw secret, for storing it somewhere you have decided is safe.
+    pub fn expose(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Debug for ReconnectToken {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("ReconnectToken(<redacted>)")
+    }
+}
 
 macro_rules! numeric_id {
     ($name:ident) => {
@@ -154,6 +180,21 @@ mod tests {
         ] {
             assert!(SessionId::parse(invalid).is_err());
         }
+    }
+
+    #[test]
+    fn client_ids_are_distinct_from_other_ids() {
+        assert!(ClientId::parse("client:0a94").is_ok());
+        assert!(ClientId::parse("session:0a94").is_err());
+        assert!(SessionId::parse("client:0a94").is_err());
+    }
+
+    #[test]
+    fn reconnect_token_never_prints_its_secret() {
+        let token = ReconnectToken::new("hunter2");
+        assert!(!format!("{token:?}").contains("hunter2"));
+        assert!(!format!("{:?}", Some(&token)).contains("hunter2"));
+        assert_eq!(token.expose(), "hunter2");
     }
 
     #[test]

@@ -53,6 +53,7 @@ pub(super) fn refine(
     for (singular, plural, wrapper) in [
         ("session_id", "session_ids", "crate::SessionId"),
         ("block_id", "block_ids", "crate::BlockId"),
+        ("client_id", "client_ids", "crate::ClientId"),
     ] {
         if key == singular || key.ends_with(&format!("_{singular}")) {
             return resource_type(schema, wrapper, false, path).map(Some);
@@ -72,6 +73,27 @@ pub(super) fn refine(
     };
     if let Some(wrapper) = numeric {
         return nullable_type(schema, "integer", wrapper.into(), path).map(Some);
+    }
+
+    if key == "format"
+        && schema.get("enum").is_none()
+        && super::types(schema)?.iter().any(|t| t == "string")
+    {
+        // Rex documents text/html/vt in prose only. Accept it solely beside the terminal
+        // `format` method's own options; any other string `format` needs a reviewed rule.
+        let properties = parent
+            .get("properties")
+            .and_then(Value::as_object)
+            .ok_or_else(|| format!("{path}: format has no object context"))?;
+        if ["trim", "unwrap", "extra_cursor"]
+            .iter()
+            .all(|k| properties.contains_key(*k))
+        {
+            return nullable_type(schema, "string", "crate::TerminalFormat".into(), path).map(Some);
+        }
+        return Err(format!(
+            "{path}: unclassified string `format`; add/review an explicit semantic enum rule"
+        ));
     }
 
     if key != "kind" || schema.get("enum").is_some() {
@@ -119,6 +141,25 @@ mod tests {
     }
 
     #[test]
+    fn client_ids_keep_their_own_nominal_type_and_nullability() {
+        for (schema, expected) in [
+            (json!({"type":"string"}), "crate::ClientId"),
+            (json!({"type":["string","null"]}), "Option<crate::ClientId>"),
+        ] {
+            assert_eq!(
+                refine("client_id", &schema, &json!({}), "test").unwrap(),
+                Some(expected.into())
+            );
+        }
+
+        // Client-valued fields with other names stay plain until a rule names them.
+        assert_eq!(
+            refine("owner", &json!({"type":"string"}), &json!({}), "test").unwrap(),
+            None
+        );
+    }
+
+    #[test]
     fn identifier_type_change_fails_loudly() {
         let error = refine(
             "session_id",
@@ -128,6 +169,49 @@ mod tests {
         )
         .unwrap_err();
         assert!(error.contains("method/request/session_id") && error.contains("expected string"));
+    }
+
+    #[test]
+    fn terminal_format_is_an_enum_only_beside_its_own_options() {
+        let parent = json!({"properties":{
+            "format":{"type":"string"},"trim":{},"unwrap":{},"extra_cursor":{}
+        }});
+        assert_eq!(
+            refine(
+                "format",
+                &json!({"type":"string"}),
+                &parent,
+                "terminal/format"
+            )
+            .unwrap(),
+            Some("crate::TerminalFormat".into())
+        );
+        let elsewhere = json!({"properties":{"format":{"type":"string"}}});
+        assert!(
+            refine(
+                "format",
+                &json!({"type":"string"}),
+                &elsewhere,
+                "other/format"
+            )
+            .unwrap_err()
+            .contains("unclassified")
+        );
+    }
+
+    #[test]
+    fn non_string_format_properties_are_not_classified_as_the_terminal_format() {
+        let elsewhere = json!({"properties":{"format":{"type":"boolean"}}});
+        assert_eq!(
+            refine(
+                "format",
+                &json!({"type":"boolean"}),
+                &elsewhere,
+                "other/format"
+            )
+            .unwrap(),
+            None
+        );
     }
 
     #[test]

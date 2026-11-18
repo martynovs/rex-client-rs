@@ -1,4 +1,6 @@
-use rex_native_client::{BlockId, ClientKind, Field, Gid, Pid, PrincipalKind, SessionId, Uid, api};
+use rex_native_client::{
+    BlockId, ClientKind, Field, Gid, Pid, PrincipalKind, SessionId, TerminalFormat, Uid, api,
+};
 
 #[test]
 fn empty_requests_are_constructed_without_json() {
@@ -26,10 +28,10 @@ fn optional_fields_have_typed_setters() {
 
 #[test]
 fn port_request_has_typed_args_not_json() {
-    let request = api::ComSuperlogicalTerminalPortsRequest {
+    let request = api::RexPortsRequest {
         session_id: SessionId::parse("session:test").unwrap(),
         block_id: BlockId::parse("block:test").unwrap(),
-        args: api::ComSuperlogicalTerminalPortsRequestArgs::new(),
+        args: api::RexPortsRequestArgs::new(),
     };
     assert_eq!(request.session_id.as_str(), "session:test");
 }
@@ -55,11 +57,37 @@ fn client_kind_is_distinct_from_principal_kind() {
 
 #[test]
 fn terminal_flavor_options_are_typed() {
-    let options = api::ComSuperlogicalTerminalShellOptions::new()
+    let options = api::RexShellOptions::new()
         .with_shell("none")
         .with_login(false)
         .with_command(Some(vec!["/usr/bin/true".into()]));
 
     assert_eq!(options.shell, Field::Present("none".into()));
     assert_eq!(options.login, Field::Present(Some(false)));
+}
+
+#[test]
+fn terminal_format_is_an_enum_and_text_input_is_typed() {
+    let args = api::RexFormatRequestArgs::new()
+        .with_format(TerminalFormat::Vt)
+        .with_trim(true);
+    assert_eq!(args.format, Field::Present(TerminalFormat::Vt));
+    let request = api::RexFormatRequest::new(
+        args,
+        BlockId::parse("block:test").unwrap(),
+        SessionId::parse("session:test").unwrap(),
+    );
+    let wire = serde_json::to_value(&request).unwrap();
+    assert_eq!(wire["args"]["format"], "vt");
+    assert_eq!(wire["args"]["trim"], true);
+
+    let write = api::RexWriteRequest::new(
+        api::RexWriteRequestArgs::new("echo hi\n"),
+        BlockId::parse("block:test").unwrap(),
+        SessionId::parse("session:test").unwrap(),
+    );
+    assert_eq!(
+        serde_json::to_value(&write).unwrap()["args"]["data"],
+        "echo hi\n"
+    );
 }

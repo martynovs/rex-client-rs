@@ -137,14 +137,18 @@ Both root and standalone generation report unsupported constructs before writing
 ## What is generated
 
 - `api::methods::SessionCreate`, `SessionAttach`, `SessionDestroy`, etc.
-- `api::methods::ComSuperlogicalTerminalPorts`, `...Write`, `...Process`, etc.
+- `api::methods::RexPorts`, `...Write`, `...Process`, etc.
 - Request/response structs, nested objects, map values, enums, disjoint unions, recursive anchored nodes.
 - Typed `Client` methods (`server_version()`, `session_list()`, `session_attach(&request)`, `terminal_ports(&request)`, etc.).
 - Generated `new(...)` constructors requiring all required fields, `Default` where nothing is required, and typed `with_*` / `without_*` setters for optional fields.
-- `api::flavors::ComSuperlogicalTerminalShell`, `...TunnelDial`, etc., with typed options.
-- `api::block_events::ComSuperlogicalTerminalPortsChanged`, etc., with typed payloads.
+- `api::flavors::RexShell`, `RexDial`, etc., with typed options.
+- `api::block_events::RexPortsChanged`, etc., with typed payloads.
 - Snapshot-derived API revision and SHA-256 contract fingerprint.
 - Machine-readable manifest with counts and explicitly opaque schema positions.
+
+Type names for Rex's own block creators drop the vendor and creator: `com.superlogical.terminal.format` generates `RexFormat`, `RexFormatRequest`, `RexFormatRequestArgs` and so on, and a flavor such as `com.superlogical.tunnel.dial` generates `RexDial`. Names from other namespaces keep their full path. Because the creator is dropped, two Rex creators that ever define the same item name would collide; generation then fails with a collision error for review instead of renaming one silently. The typed `Client` methods keep the creator (`terminal_format`, `tunnel_info`).
+
+The terminal `format` argument is the open enum `TerminalFormat` (`Text`, `Html`, `Vt`, plus `Unknown(String)` for future values), set by an explicit rule in `codegen/src/semantic.rs`.
 
 Inspect the exported file:
 
@@ -246,10 +250,10 @@ Schemas cannot detect everything: a server can change semantics without updating
 After attaching to the session, use a generated request:
 
 ```rust
-let request = api::ComSuperlogicalTerminalPortsRequest {
+let request = api::RexPortsRequest {
     session_id: session_id.into(),
     block_id: block_id.into(),
-    args: api::ComSuperlogicalTerminalPortsRequestArgs::new(),
+    args: api::RexPortsRequestArgs::new(),
 };
 
 let ports = client.terminal_ports(&request).await?;
@@ -262,7 +266,7 @@ let mut events = client.subscribe(); // subscribe BEFORE attaching
 // Call generated SessionAttach here, preserving reply seq if applying its snapshot.
 let event = events.recv().await?;
 let ports_changed = client.decode_block_event::<
-    api::block_events::ComSuperlogicalTerminalPortsChanged
+    api::block_events::RexPortsChanged
 >(&event)?;
 ```
 
@@ -270,7 +274,48 @@ The client is cloneable. A single dispatcher supports concurrent requests, match
 
 Current bounds: 128 queued commands, 128 pending requests, 1024 broadcast events, 1 MiB local WebSocket message ceiling (also honoring the server's smaller advertised limit). Typed calls default to a 15-second timeout; customize with `with_timeout`.
 
-A timeout means **unknown execution outcome**, not “not executed”. Requests are never automatically retried. Late replies are ignored instead of being assigned to another request. Reconnect tokens are available but not included in Debug output. There is no automatic reconnect or durable event replay; reconcile explicitly after reconnect.
+A timeout means **unknown execution outcome**, not “not executed”. Requests are never automatically retried. Late replies are ignored instead of being assigned to another request. Reconnect tokens are available but not included in Debug output. There is no durable event replay; reconcile explicitly after reconnect.
+
+### Automatic reconnect (opt-in)
+
+`Client::connect` keeps the old behavior: the first connection failure ends the client. `Client::connect_reconnecting(endpoint, ReconnectPolicy)` re-establishes the control connection in the background:
+
+```rust
+let client = Client::connect_reconnecting(Endpoint::local()?, ReconnectPolicy::default()).await?;
+let mut state = client.watch_connection();
+loop {
+    // Read the current state first, then wait for the next change. `current` returns an owned
+    // copy (the handle never exposes a lock guard you could hold across an `.await`).
+    let current = state.current();
+    match current {
+        ConnectionState::Connected { generation, .. } => {
+            // Server-side state may have changed: re-attach sessions and re-read what you
+            // depend on. A new `generation` means a new connection.
+        }
+        ConnectionState::Reconnecting { .. } => {}
+        ConnectionState::Closed(reason) => break, // terminal; `reason` says why
+        _ => {} // the enum is non-exhaustive
+    }
+    if state.changed().await.is_err() {
+        break;
+    }
+}
+```
+
+- The first attempt after a drop is immediate; later ones back off from `initial_delay` (default 250 ms), doubling to `max_delay` (default 10 s), for `max_attempts` attempts (default: forever). Out-of-range values are corrected: `initial_delay` is raised to at least 10 ms, `max_delay` to at least `initial_delay`, and every duration (including `keepalive`) is capped at 24 hours so that values such as `Duration::MAX` are safe.
+- Backoff and the attempt count survive a connection that comes up but drops again quickly. They reset only after a connection has stayed healthy for `stable_after` (default 30 s, never less than 1 s), so a server that accepts and then hangs up is not hammered and `max_attempts` still ends the loop. With a keepalive, healthy time ends when the server last spoke, so a link that went silent and took a while to be noticed earns no credit for the silence.
+- Each attempt sends the latest reconnect token (kept even if a later step of that attempt fails), and — like `connect` — verifies the live revision and schema fingerprint **before** any request is accepted. A server that speaks another revision, or answers in a way this build cannot read, stops the client at once with `ConnectionState::Closed`. A *refusal* (an API error from a verification call, a 4xx answer to the WebSocket upgrade such as bad credentials or a missing route, a schema that differs from the pinned one, or a frame that is not JSON) is tolerated for `refusal_grace` (default 30 s, and at least three tries) before the client stops, because right after a restart a gateway may answer 403 or 404 for a while and a server that is still starting can briefly report a partial set of block creators. A 5xx answer, a refused or reset connection, and a socket that closes before the welcome are treated as transient and retried without that limit, so a server that rejects your revision by simply hanging up is retried until `max_attempts` ends it; set a bound if that matters.
+- A request in flight when the connection dropped fails with `Error::ConnectionLost`: its outcome is unknown and it is never retried. A request made while reconnecting fails at once with `Error::Reconnecting` and was not sent; it is never queued.
+- Event sequence numbers restart on every connection, and events during an outage are lost. Every `Event` carries the `generation` of the connection it arrived on, matching `ConnectionState::Connected { generation }`, so order and de-duplicate by `(generation, seq)`. Events that arrive while a new connection is being verified are kept and delivered in order. A fresh connection must number events from 1 and without gaps, as before. Rex does not document whether a *resumed* connection restarts its numbering, so for a reconnect where the server reports `resumed: true` the first event's number is taken as the baseline, and contiguity is required from there; this keeps an unexpected numbering scheme from becoming an endless reconnect loop. Sessions are **not** re-attached for you.
+- `Client::connect_for_capture` is the lenient bootstrap: a welcome whose client id is not a valid `ClientId` leaves `client_id()` empty instead of failing. `connect` and `connect_reconnecting` treat it as a protocol error on the first connection. A later reconnect is lenient too, because the id is informational and the first connection already proved this server's format; if a reconnect's welcome carries an invalid id, `client_id()` becomes empty rather than the client being closed.
+- `resumed` is the server's own report that it recognised the token. What a resumed client keeps server-side is not specified in the public Rex docs beyond block ownership being returned and a dropped client being kept for up to 60 seconds, so do not assume attachments survive.
+- Calls on a client that has ended fail with `Error::Closed` carrying the reason (for example that it gave up reconnecting), not a bare "dispatcher ended". `Error` is `#[non_exhaustive]`, and a failed WebSocket upgrade with a 4xx status is reported as `Error::Api` (code `upgrade_refused`) rather than `Error::Transport`.
+- `watch_connection()` returns a `ConnectionWatch` (`current()`, `changed()`, `wait_for()`), not a raw `tokio` receiver, so there is no borrow guard to hold across an `.await`. The pinned schema is parsed once per process, not once per call. `Event::new` builds events for tests of your own handlers. `Reply` carries the `generation` of the connection it came from, like `Event`, so a snapshot from `call_with_seq` can be compared with queued events as `(generation, seq)`.
+- `ConnectionState` is `#[non_exhaustive]`; match it with a wildcard arm. `close()` returns only after `connection_state()` reports `Closed`.
+- `close()` stops reconnecting, and closing a client that has already ended (for example after it gave up) succeeds.
+- A link that dies without closing, such as a sleeping laptop or a dropped NAT or VPN path, is detected by a keepalive: the client pings a link that has gone quiet (no traffic for half a `keepalive` interval, default 20 s) and skips the ping while traffic is flowing. It treats the connection as lost when nothing at all has arrived for about three intervals. A write that makes no progress counts as the same thing, so a full send buffer cannot hide a dead link: a write may take up to three intervals but at most 5 s, plus time at 50 KB/s for its size (so a 1 MiB request on a slow but moving link is not cut off). A failed connection is closed (in the background) before reconnecting rather than held open. `ReconnectPolicy::with_keepalive(None)` turns it off. It applies only to clients created with `connect_reconnecting`.
+- `ReconnectPolicy` is `#[non_exhaustive]`; build it from `ReconnectPolicy::default()` with the `with_*` methods so new options do not break your code.
+- The first connection is verified before the background task starts, so a failure while connecting from `connect_reconnecting` is returned as the real error rather than triggering a retry. Only an established client reconnects.
 
 Calling `close()` affects the shared connection and all Client clones. Closing/disconnecting the client does not destroy Rex sessions or stop agents; call generated block.close/session.destroy deliberately.
 
@@ -278,16 +323,16 @@ Calling `close()` affects the shared connection and all Client clones. Closing/d
 
 This is a working control-client/codegen foundation, not a complete production agent runner.
 
+Out of scope by design: the data plane. The client manages Rex through the control API only and never opens `/api/data`. That excludes terminal output and binary snapshot rendering, data-stream resume, client-side TCP forwarding, and file transfer (`rex.data.terminal.v1`, `rex.data.bytes.v1`). `data.connect` is generated like any other method, but this crate does not use the ticket it returns. The control API can still read a terminal as text (`format`) and type into it.
+
 Not implemented:
 
-- Terminal binary snapshot rendering or data-stream resume.
-- Client-side TCP forwarding/`rex.data.bytes.v1` relay.
-- Automatic reconnect, durable run/event database, agent semantic adapters.
+- Re-attaching sessions after a reconnect, durable run/event database, agent semantic adapters.
 - Hand-written typed server/session event enums beyond raw envelopes; block events ARE generated from creator schemas.
 - Windows named-pipe transport or identity-aware SSH/Tailscale connectors.
 - High-load or hostile-network hardening guarantees.
 
-Tunnel creation/info/close request types and terminal port discovery ARE generated; that does not imply a tunnel relay is implemented.
+Tunnel creation/info/close request types and terminal port discovery ARE generated; a tunnel block created through them forwards nothing unless a client carries its traffic over the data plane, which this crate does not do.
 
 The implementation does not restart/reconfigure Rex and the live tests are read-only. No agents, paid tasks, browser windows, remote connections, or new sessions are launched by its verification commands.
 

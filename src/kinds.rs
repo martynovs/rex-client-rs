@@ -1,4 +1,4 @@
-//! Audited open-enum refinements for Rex's string-valued `kind` fields.
+//! Audited open-enum refinements for Rex's string-valued `kind` fields and the terminal `format` argument.
 //! Unknown wire values are preserved, not silently collapsed to a known variant.
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::fmt;
@@ -87,6 +87,14 @@ open_kind!(BlockedKind {
     Auth => "auth",
 });
 
+// The `format` argument of the terminal `format` method. The schema documents the three values
+// in prose only, so this is an explicit rule (see codegen/src/semantic.rs), not an inference.
+open_kind!(TerminalFormat {
+    Text => "text",
+    Html => "html",
+    Vt => "vt",
+});
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -97,6 +105,25 @@ mod tests {
         assert_eq!(principal, PrincipalKind::Peer);
         let client: ClientKind = serde_json::from_str("\"agent\"").unwrap();
         assert_eq!(client, ClientKind::Agent);
+    }
+
+    #[test]
+    fn terminal_formats_use_their_wire_names() {
+        for (format, wire) in [
+            (TerminalFormat::Text, "\"text\""),
+            (TerminalFormat::Html, "\"html\""),
+            (TerminalFormat::Vt, "\"vt\""),
+        ] {
+            assert_eq!(serde_json::to_string(&format).unwrap(), wire);
+            assert_eq!(
+                serde_json::from_str::<TerminalFormat>(wire).unwrap(),
+                format
+            );
+        }
+        assert_eq!(
+            serde_json::from_str::<TerminalFormat>("\"markdown\"").unwrap(),
+            TerminalFormat::Unknown("markdown".into())
+        );
     }
 
     #[test]

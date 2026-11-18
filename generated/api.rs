@@ -903,14 +903,12 @@ impl ClientActionResponseClientActionsItem {
 pub struct ClientInspectRequest {
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: String,
+    pub client_id: crate::ClientId,
 }
 
 impl ClientInspectRequest {
-    pub fn new(client_id: impl Into<String>) -> Self {
-        Self {
-            client_id: client_id.into(),
-        }
+    pub fn new(client_id: crate::ClientId) -> Self {
+        Self { client_id }
     }
 }
 
@@ -1107,7 +1105,7 @@ impl ClientInspectResponseActionsItem {
 pub struct ClientInspectResponseClient {
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: String,
+    pub client_id: crate::ClientId,
 
     #[serde(rename = "connected_at")]
     #[serde(deserialize_with = "crate::required")]
@@ -1136,12 +1134,12 @@ pub struct ClientInspectResponseClient {
 
 impl ClientInspectResponseClient {
     pub fn new(
-        client_id: impl Into<String>,
+        client_id: crate::ClientId,
         connected_at: impl Into<String>,
         principal: ClientInspectResponseClientPrincipal,
     ) -> Self {
         Self {
-            client_id: client_id.into(),
+            client_id,
             connected_at: connected_at.into(),
             connection_lost_at: crate::Field::Missing,
             connection_state: crate::Field::Missing,
@@ -3305,7 +3303,7 @@ impl ClientListResponse {
 pub struct ClientListResponseClientsItem {
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: String,
+    pub client_id: crate::ClientId,
 
     #[serde(rename = "connected_at")]
     #[serde(deserialize_with = "crate::required")]
@@ -3334,12 +3332,12 @@ pub struct ClientListResponseClientsItem {
 
 impl ClientListResponseClientsItem {
     pub fn new(
-        client_id: impl Into<String>,
+        client_id: crate::ClientId,
         connected_at: impl Into<String>,
         principal: ClientListResponseClientsItemPrincipal,
     ) -> Self {
         Self {
-            client_id: client_id.into(),
+            client_id,
             connected_at: connected_at.into(),
             connection_lost_at: crate::Field::Missing,
             connection_state: crate::Field::Missing,
@@ -3717,7 +3715,7 @@ pub struct ClientPerformRequest {
 
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: String,
+    pub client_id: crate::ClientId,
 
     #[serde(rename = "origin")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
@@ -3733,12 +3731,12 @@ pub struct ClientPerformRequest {
 }
 
 impl ClientPerformRequest {
-    pub fn new(action: impl Into<String>, client_id: impl Into<String>) -> Self {
+    pub fn new(action: impl Into<String>, client_id: crate::ClientId) -> Self {
         Self {
             action: action.into(),
             args: crate::Field::Missing,
             block_id: crate::Field::Missing,
-            client_id: client_id.into(),
+            client_id,
             origin: crate::Field::Missing,
             session_id: crate::Field::Missing,
             timeout_ms: crate::Field::Missing,
@@ -4163,5612 +4161,6 @@ impl ClientSetScriptResponseDiagnosticsItem {
     #[must_use]
     pub fn without_source(mut self) -> Self {
         self.source = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingOnboardingOptions {
-    #[serde(rename = "step")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub step: crate::Field<String>,
-}
-
-impl ComSuperlogicalOnboardingOnboardingOptions {
-    pub fn new() -> Self {
-        Self {
-            step: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_step(mut self, value: impl Into<String>) -> Self {
-        self.step = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_step(mut self) -> Self {
-        self.step = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalOnboardingOnboardingOptions {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingSetStepRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalOnboardingSetStepRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalOnboardingSetStepRequest {
-    pub fn new(
-        args: ComSuperlogicalOnboardingSetStepRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingSetStepRequestArgs {
-    #[serde(rename = "step")]
-    #[serde(deserialize_with = "crate::required")]
-    pub step: String,
-}
-
-impl ComSuperlogicalOnboardingSetStepRequestArgs {
-    pub fn new(step: impl Into<String>) -> Self {
-        Self { step: step.into() }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingSetStepResponse {
-    #[serde(rename = "generation")]
-    #[serde(deserialize_with = "crate::required")]
-    pub generation: u64,
-
-    #[serde(rename = "step")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub step: crate::Field<String>,
-}
-
-impl ComSuperlogicalOnboardingSetStepResponse {
-    pub fn new(generation: u64) -> Self {
-        Self {
-            generation,
-            step: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_step(mut self, value: impl Into<String>) -> Self {
-        self.step = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_step(mut self) -> Self {
-        self.step = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingStateRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalOnboardingStateRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalOnboardingStateRequest {
-    pub fn new(
-        args: ComSuperlogicalOnboardingStateRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingStateRequestArgs {}
-
-impl ComSuperlogicalOnboardingStateRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalOnboardingStateRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingStateResponse {
-    #[serde(rename = "generation")]
-    #[serde(deserialize_with = "crate::required")]
-    pub generation: u64,
-
-    #[serde(rename = "step")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub step: crate::Field<String>,
-}
-
-impl ComSuperlogicalOnboardingStateResponse {
-    pub fn new(generation: u64) -> Self {
-        Self {
-            generation,
-            step: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_step(mut self, value: impl Into<String>) -> Self {
-        self.step = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_step(mut self) -> Self {
-        self.step = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalOnboardingStepChangedPayload {
-    #[serde(rename = "generation")]
-    #[serde(deserialize_with = "crate::required")]
-    pub generation: u64,
-
-    #[serde(rename = "step")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub step: crate::Field<String>,
-}
-
-impl ComSuperlogicalOnboardingStepChangedPayload {
-    pub fn new(generation: u64) -> Self {
-        Self {
-            generation,
-            step: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_step(mut self, value: impl Into<String>) -> Self {
-        self.step = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_step(mut self) -> Self {
-        self.step = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalBellPayload {}
-
-impl ComSuperlogicalTerminalBellPayload {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalBellPayload {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalBlobReadRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalBlobReadRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalBlobReadRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalBlobReadRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalBlobReadRequestArgs {
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "max_bytes")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub max_bytes: crate::Field<crate::Integer>,
-
-    #[serde(rename = "offset")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub offset: crate::Field<crate::Integer>,
-}
-
-impl ComSuperlogicalTerminalBlobReadRequestArgs {
-    pub fn new() -> Self {
-        Self {
-            id: crate::Field::Missing,
-            max_bytes: crate::Field::Missing,
-            offset: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_max_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.max_bytes = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_max_bytes(mut self) -> Self {
-        self.max_bytes = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_offset(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.offset = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_offset(mut self) -> Self {
-        self.offset = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalBlobReadRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalBlobReadResponse {
-    #[serde(rename = "data")]
-    #[serde(deserialize_with = "crate::required")]
-    pub data: String,
-
-    #[serde(rename = "eof")]
-    #[serde(deserialize_with = "crate::required")]
-    pub eof: bool,
-
-    #[serde(rename = "id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub id: u64,
-
-    #[serde(rename = "total")]
-    #[serde(deserialize_with = "crate::required")]
-    pub total: crate::Integer,
-}
-
-impl ComSuperlogicalTerminalBlobReadResponse {
-    pub fn new(
-        data: impl Into<String>,
-        eof: bool,
-        id: u64,
-        total: impl Into<crate::Integer>,
-    ) -> Self {
-        Self {
-            data: data.into(),
-            eof,
-            id,
-            total: total.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalChildExitedPayload {
-    #[serde(rename = "error")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub error: crate::Field<String>,
-
-    #[serde(rename = "exit_code")]
-    #[serde(deserialize_with = "crate::required")]
-    pub exit_code: crate::Integer,
-}
-
-impl ComSuperlogicalTerminalChildExitedPayload {
-    pub fn new(exit_code: impl Into<crate::Integer>) -> Self {
-        Self {
-            error: crate::Field::Missing,
-            exit_code: exit_code.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_error(mut self, value: impl Into<String>) -> Self {
-        self.error = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_error(mut self) -> Self {
-        self.error = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClearRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalClearRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalClearRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalClearRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClearRequestArgs {}
-
-impl ComSuperlogicalTerminalClearRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalClearRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClearResponse {}
-
-impl ComSuperlogicalTerminalClearResponse {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalClearResponse {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClipboardReadRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalClipboardReadRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalClipboardReadRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalClipboardReadRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClipboardReadRequestArgs {
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "max_bytes")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub max_bytes: crate::Field<crate::Integer>,
-
-    #[serde(rename = "offset")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub offset: crate::Field<crate::Integer>,
-}
-
-impl ComSuperlogicalTerminalClipboardReadRequestArgs {
-    pub fn new() -> Self {
-        Self {
-            id: crate::Field::Missing,
-            max_bytes: crate::Field::Missing,
-            offset: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_max_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.max_bytes = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_max_bytes(mut self) -> Self {
-        self.max_bytes = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_offset(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.offset = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_offset(mut self) -> Self {
-        self.offset = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalClipboardReadRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClipboardReadResponse {
-    #[serde(rename = "data")]
-    #[serde(deserialize_with = "crate::required")]
-    pub data: String,
-
-    #[serde(rename = "eof")]
-    #[serde(deserialize_with = "crate::required")]
-    pub eof: bool,
-
-    #[serde(rename = "id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub id: u64,
-
-    #[serde(rename = "total")]
-    #[serde(deserialize_with = "crate::required")]
-    pub total: crate::Integer,
-}
-
-impl ComSuperlogicalTerminalClipboardReadResponse {
-    pub fn new(
-        data: impl Into<String>,
-        eof: bool,
-        id: u64,
-        total: impl Into<crate::Integer>,
-    ) -> Self {
-        Self {
-            data: data.into(),
-            eof,
-            id,
-            total: total.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalClipboardWrittenPayload {
-    #[serde(rename = "bytes")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub bytes: crate::Field<crate::Integer>,
-
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "text")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub text: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalClipboardWrittenPayload {
-    pub fn new() -> Self {
-        Self {
-            bytes: crate::Field::Missing,
-            id: crate::Field::Missing,
-            text: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.bytes = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_bytes(mut self) -> Self {
-        self.bytes = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_text(mut self, value: impl Into<String>) -> Self {
-        self.text = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_text(mut self) -> Self {
-        self.text = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalClipboardWrittenPayload {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalDesktopNotificationPayload {
-    #[serde(rename = "body")]
-    #[serde(deserialize_with = "crate::required")]
-    pub body: String,
-
-    #[serde(rename = "title")]
-    #[serde(deserialize_with = "crate::required")]
-    pub title: String,
-}
-
-impl ComSuperlogicalTerminalDesktopNotificationPayload {
-    pub fn new(body: impl Into<String>, title: impl Into<String>) -> Self {
-        Self {
-            body: body.into(),
-            title: title.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalDownloadBeginRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalDownloadBeginRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalDownloadBeginRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalDownloadBeginRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalDownloadBeginRequestArgs {
-    #[serde(rename = "if_none_match")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub if_none_match: crate::Field<String>,
-
-    #[serde(rename = "path")]
-    #[serde(deserialize_with = "crate::required")]
-    pub path: String,
-
-    #[serde(rename = "ref")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ref_: String,
-}
-
-impl ComSuperlogicalTerminalDownloadBeginRequestArgs {
-    pub fn new(path: impl Into<String>, ref_: impl Into<String>) -> Self {
-        Self {
-            if_none_match: crate::Field::Missing,
-            path: path.into(),
-            ref_: ref_.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_if_none_match(mut self, value: impl Into<String>) -> Self {
-        self.if_none_match = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_if_none_match(mut self) -> Self {
-        self.if_none_match = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalDownloadBeginResponse {
-    #[serde(rename = "expires_in_ms")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub expires_in_ms: crate::Field<u64>,
-
-    #[serde(rename = "modified_at")]
-    #[serde(deserialize_with = "crate::required")]
-    pub modified_at: String,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "not_modified")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub not_modified: crate::Field<bool>,
-
-    #[serde(rename = "path")]
-    #[serde(deserialize_with = "crate::required")]
-    pub path: String,
-
-    #[serde(rename = "size")]
-    #[serde(deserialize_with = "crate::required")]
-    pub size: crate::Integer,
-
-    #[serde(rename = "ticket")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub ticket: crate::Field<String>,
-
-    #[serde(rename = "version")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub version: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalDownloadBeginResponse {
-    pub fn new(
-        modified_at: impl Into<String>,
-        name: impl Into<String>,
-        path: impl Into<String>,
-        size: impl Into<crate::Integer>,
-    ) -> Self {
-        Self {
-            expires_in_ms: crate::Field::Missing,
-            modified_at: modified_at.into(),
-            name: name.into(),
-            not_modified: crate::Field::Missing,
-            path: path.into(),
-            size: size.into(),
-            ticket: crate::Field::Missing,
-            version: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_expires_in_ms(mut self, value: u64) -> Self {
-        self.expires_in_ms = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_expires_in_ms(mut self) -> Self {
-        self.expires_in_ms = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_not_modified(mut self, value: bool) -> Self {
-        self.not_modified = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_not_modified(mut self) -> Self {
-        self.not_modified = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_ticket(mut self, value: impl Into<String>) -> Self {
-        self.ticket = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_ticket(mut self) -> Self {
-        self.ticket = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_version(mut self, value: impl Into<String>) -> Self {
-        self.version = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_version(mut self) -> Self {
-        self.version = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalFormatRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalFormatRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalFormatRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalFormatRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalFormatRequestArgs {
-    #[serde(rename = "extra_charsets")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_charsets: crate::Field<bool>,
-
-    #[serde(rename = "extra_cursor")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_cursor: crate::Field<bool>,
-
-    #[serde(rename = "extra_hyperlink")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_hyperlink: crate::Field<bool>,
-
-    #[serde(rename = "extra_keyboard")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_keyboard: crate::Field<bool>,
-
-    #[serde(rename = "extra_kitty_keyboard")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_kitty_keyboard: crate::Field<bool>,
-
-    #[serde(rename = "extra_modes")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_modes: crate::Field<bool>,
-
-    #[serde(rename = "extra_palette")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_palette: crate::Field<bool>,
-
-    #[serde(rename = "extra_protection")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_protection: crate::Field<bool>,
-
-    #[serde(rename = "extra_pwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_pwd: crate::Field<bool>,
-
-    #[serde(rename = "extra_scrolling_region")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_scrolling_region: crate::Field<bool>,
-
-    #[serde(rename = "extra_style")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_style: crate::Field<bool>,
-
-    #[serde(rename = "extra_tabstops")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub extra_tabstops: crate::Field<bool>,
-
-    #[serde(rename = "format")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub format: crate::Field<String>,
-
-    #[serde(rename = "max_bytes")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub max_bytes: crate::Field<crate::Integer>,
-
-    #[serde(rename = "trim")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub trim: crate::Field<bool>,
-
-    #[serde(rename = "unwrap")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub unwrap: crate::Field<bool>,
-}
-
-impl ComSuperlogicalTerminalFormatRequestArgs {
-    pub fn new() -> Self {
-        Self {
-            extra_charsets: crate::Field::Missing,
-            extra_cursor: crate::Field::Missing,
-            extra_hyperlink: crate::Field::Missing,
-            extra_keyboard: crate::Field::Missing,
-            extra_kitty_keyboard: crate::Field::Missing,
-            extra_modes: crate::Field::Missing,
-            extra_palette: crate::Field::Missing,
-            extra_protection: crate::Field::Missing,
-            extra_pwd: crate::Field::Missing,
-            extra_scrolling_region: crate::Field::Missing,
-            extra_style: crate::Field::Missing,
-            extra_tabstops: crate::Field::Missing,
-            format: crate::Field::Missing,
-            max_bytes: crate::Field::Missing,
-            trim: crate::Field::Missing,
-            unwrap: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_extra_charsets(mut self, value: bool) -> Self {
-        self.extra_charsets = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_charsets(mut self) -> Self {
-        self.extra_charsets = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_cursor(mut self, value: bool) -> Self {
-        self.extra_cursor = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_cursor(mut self) -> Self {
-        self.extra_cursor = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_hyperlink(mut self, value: bool) -> Self {
-        self.extra_hyperlink = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_hyperlink(mut self) -> Self {
-        self.extra_hyperlink = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_keyboard(mut self, value: bool) -> Self {
-        self.extra_keyboard = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_keyboard(mut self) -> Self {
-        self.extra_keyboard = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_kitty_keyboard(mut self, value: bool) -> Self {
-        self.extra_kitty_keyboard = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_kitty_keyboard(mut self) -> Self {
-        self.extra_kitty_keyboard = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_modes(mut self, value: bool) -> Self {
-        self.extra_modes = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_modes(mut self) -> Self {
-        self.extra_modes = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_palette(mut self, value: bool) -> Self {
-        self.extra_palette = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_palette(mut self) -> Self {
-        self.extra_palette = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_protection(mut self, value: bool) -> Self {
-        self.extra_protection = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_protection(mut self) -> Self {
-        self.extra_protection = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_pwd(mut self, value: bool) -> Self {
-        self.extra_pwd = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_pwd(mut self) -> Self {
-        self.extra_pwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_scrolling_region(mut self, value: bool) -> Self {
-        self.extra_scrolling_region = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_scrolling_region(mut self) -> Self {
-        self.extra_scrolling_region = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_style(mut self, value: bool) -> Self {
-        self.extra_style = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_style(mut self) -> Self {
-        self.extra_style = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_extra_tabstops(mut self, value: bool) -> Self {
-        self.extra_tabstops = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_extra_tabstops(mut self) -> Self {
-        self.extra_tabstops = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_format(mut self, value: impl Into<String>) -> Self {
-        self.format = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_format(mut self) -> Self {
-        self.format = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_max_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.max_bytes = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_max_bytes(mut self) -> Self {
-        self.max_bytes = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_trim(mut self, value: bool) -> Self {
-        self.trim = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_trim(mut self) -> Self {
-        self.trim = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_unwrap(mut self, value: bool) -> Self {
-        self.unwrap = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_unwrap(mut self) -> Self {
-        self.unwrap = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalFormatRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalFormatResponse {
-    #[serde(rename = "content")]
-    #[serde(deserialize_with = "crate::required")]
-    pub content: String,
-
-    #[serde(rename = "eof")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub eof: crate::Field<bool>,
-
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "total")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub total: crate::Field<crate::Integer>,
-}
-
-impl ComSuperlogicalTerminalFormatResponse {
-    pub fn new(content: impl Into<String>) -> Self {
-        Self {
-            content: content.into(),
-            eof: crate::Field::Missing,
-            id: crate::Field::Missing,
-            total: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_eof(mut self, value: bool) -> Self {
-        self.eof = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_eof(mut self) -> Self {
-        self.eof = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_total(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.total = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_total(mut self) -> Self {
-        self.total = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalInputModeRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalInputModeRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalInputModeRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalInputModeRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalInputModeRequestArgs {}
-
-impl ComSuperlogicalTerminalInputModeRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalInputModeRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalInputModeResponse {
-    #[serde(rename = "canonical")]
-    #[serde(deserialize_with = "crate::required")]
-    pub canonical: bool,
-
-    #[serde(rename = "echo")]
-    #[serde(deserialize_with = "crate::required")]
-    pub echo: bool,
-
-    #[serde(rename = "signals")]
-    #[serde(deserialize_with = "crate::required")]
-    pub signals: bool,
-}
-
-impl ComSuperlogicalTerminalInputModeResponse {
-    pub fn new(canonical: bool, echo: bool, signals: bool) -> Self {
-        Self {
-            canonical,
-            echo,
-            signals,
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalListDirRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalListDirRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalListDirRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalListDirRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalListDirRequestArgs {
-    #[serde(rename = "files")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub files: crate::Field<bool>,
-
-    #[serde(rename = "limit")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub limit: crate::Field<crate::Integer>,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "prefix")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub prefix: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalListDirRequestArgs {
-    pub fn new() -> Self {
-        Self {
-            files: crate::Field::Missing,
-            limit: crate::Field::Missing,
-            path: crate::Field::Missing,
-            prefix: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_files(mut self, value: bool) -> Self {
-        self.files = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_files(mut self) -> Self {
-        self.files = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_limit(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.limit = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_limit(mut self) -> Self {
-        self.limit = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_prefix(mut self, value: impl Into<String>) -> Self {
-        self.prefix = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_prefix(mut self) -> Self {
-        self.prefix = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalListDirRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalListDirResponse {
-    #[serde(rename = "entries")]
-    #[serde(deserialize_with = "crate::required")]
-    pub entries: Option<Vec<ComSuperlogicalTerminalListDirResponseEntriesItem>>,
-
-    #[serde(rename = "home")]
-    #[serde(deserialize_with = "crate::required")]
-    pub home: String,
-
-    #[serde(rename = "path")]
-    #[serde(deserialize_with = "crate::required")]
-    pub path: String,
-
-    #[serde(rename = "status")]
-    #[serde(deserialize_with = "crate::required")]
-    pub status: String,
-
-    #[serde(rename = "truncated")]
-    #[serde(deserialize_with = "crate::required")]
-    pub truncated: bool,
-}
-
-impl ComSuperlogicalTerminalListDirResponse {
-    pub fn new(
-        entries: impl Into<Option<Vec<ComSuperlogicalTerminalListDirResponseEntriesItem>>>,
-        home: impl Into<String>,
-        path: impl Into<String>,
-        status: impl Into<String>,
-        truncated: bool,
-    ) -> Self {
-        Self {
-            entries: entries.into(),
-            home: home.into(),
-            path: path.into(),
-            status: status.into(),
-            truncated,
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalListDirResponseEntriesItem {
-    #[serde(rename = "file")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub file: crate::Field<bool>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "symlink")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub symlink: crate::Field<bool>,
-}
-
-impl ComSuperlogicalTerminalListDirResponseEntriesItem {
-    pub fn new(name: impl Into<String>) -> Self {
-        Self {
-            file: crate::Field::Missing,
-            name: name.into(),
-            symlink: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_file(mut self, value: bool) -> Self {
-        self.file = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_file(mut self) -> Self {
-        self.file = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_symlink(mut self, value: bool) -> Self {
-        self.symlink = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_symlink(mut self) -> Self {
-        self.symlink = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalModesRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalModesRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalModesRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalModesRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalModesRequestArgs {}
-
-impl ComSuperlogicalTerminalModesRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalModesRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalModesResponse {
-    #[serde(rename = "modes")]
-    #[serde(deserialize_with = "crate::required")]
-    pub modes: Option<Vec<ComSuperlogicalTerminalModesResponseModesItem>>,
-
-    #[serde(rename = "screen")]
-    #[serde(deserialize_with = "crate::required")]
-    pub screen: String,
-}
-
-impl ComSuperlogicalTerminalModesResponse {
-    pub fn new(
-        modes: impl Into<Option<Vec<ComSuperlogicalTerminalModesResponseModesItem>>>,
-        screen: impl Into<String>,
-    ) -> Self {
-        Self {
-            modes: modes.into(),
-            screen: screen.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalModesResponseModesItem {
-    #[serde(rename = "ansi")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub ansi: crate::Field<bool>,
-
-    #[serde(rename = "default")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub default: crate::Field<bool>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "number")]
-    #[serde(deserialize_with = "crate::required")]
-    pub number: u64,
-
-    #[serde(rename = "set")]
-    #[serde(deserialize_with = "crate::required")]
-    pub set: bool,
-}
-
-impl ComSuperlogicalTerminalModesResponseModesItem {
-    pub fn new(name: impl Into<String>, number: u64, set: bool) -> Self {
-        Self {
-            ansi: crate::Field::Missing,
-            default: crate::Field::Missing,
-            name: name.into(),
-            number,
-            set,
-        }
-    }
-
-    #[must_use]
-    pub fn with_ansi(mut self, value: bool) -> Self {
-        self.ansi = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_ansi(mut self) -> Self {
-        self.ansi = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_default(mut self, value: bool) -> Self {
-        self.default = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_default(mut self) -> Self {
-        self.default = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsChangedPayload {
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "ports")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ports: Vec<ComSuperlogicalTerminalPortsChangedPayloadPortsItem>,
-
-    #[serde(rename = "processes")]
-    #[serde(deserialize_with = "crate::required")]
-    pub processes: Vec<ComSuperlogicalTerminalPortsChangedPayloadProcessesItem>,
-
-    #[serde(rename = "status")]
-    #[serde(deserialize_with = "crate::required")]
-    pub status: String,
-
-    #[serde(rename = "truncated")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub truncated: crate::Field<bool>,
-}
-
-impl ComSuperlogicalTerminalPortsChangedPayload {
-    pub fn new(
-        ports: Vec<ComSuperlogicalTerminalPortsChangedPayloadPortsItem>,
-        processes: Vec<ComSuperlogicalTerminalPortsChangedPayloadProcessesItem>,
-        status: impl Into<String>,
-    ) -> Self {
-        Self {
-            id: crate::Field::Missing,
-            ports,
-            processes,
-            status: status.into(),
-            truncated: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_truncated(mut self, value: bool) -> Self {
-        self.truncated = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_truncated(mut self) -> Self {
-        self.truncated = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsChangedPayloadPortsItem {
-    #[serde(rename = "address")]
-    #[serde(deserialize_with = "crate::required")]
-    pub address: String,
-
-    #[serde(rename = "first_seen_at")]
-    #[serde(deserialize_with = "crate::required")]
-    pub first_seen_at: String,
-
-    #[serde(rename = "pid")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub pid: crate::Field<crate::Pid>,
-
-    #[serde(rename = "port")]
-    #[serde(deserialize_with = "crate::required")]
-    pub port: u64,
-
-    #[serde(rename = "protocol")]
-    #[serde(deserialize_with = "crate::required")]
-    pub protocol: String,
-}
-
-impl ComSuperlogicalTerminalPortsChangedPayloadPortsItem {
-    pub fn new(
-        address: impl Into<String>,
-        first_seen_at: impl Into<String>,
-        port: u64,
-        protocol: impl Into<String>,
-    ) -> Self {
-        Self {
-            address: address.into(),
-            first_seen_at: first_seen_at.into(),
-            pid: crate::Field::Missing,
-            port,
-            protocol: protocol.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_pid(mut self, value: impl Into<crate::Pid>) -> Self {
-        self.pid = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_pid(mut self) -> Self {
-        self.pid = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsChangedPayloadProcessesItem {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalPortsChangedPayloadProcessesItem {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalPortsRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalPortsRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalPortsRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsRequestArgs {}
-
-impl ComSuperlogicalTerminalPortsRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalPortsRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsResponse {
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "ports")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ports: Vec<ComSuperlogicalTerminalPortsResponsePortsItem>,
-
-    #[serde(rename = "processes")]
-    #[serde(deserialize_with = "crate::required")]
-    pub processes: Vec<ComSuperlogicalTerminalPortsResponseProcessesItem>,
-
-    #[serde(rename = "status")]
-    #[serde(deserialize_with = "crate::required")]
-    pub status: String,
-
-    #[serde(rename = "truncated")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub truncated: crate::Field<bool>,
-}
-
-impl ComSuperlogicalTerminalPortsResponse {
-    pub fn new(
-        ports: Vec<ComSuperlogicalTerminalPortsResponsePortsItem>,
-        processes: Vec<ComSuperlogicalTerminalPortsResponseProcessesItem>,
-        status: impl Into<String>,
-    ) -> Self {
-        Self {
-            id: crate::Field::Missing,
-            ports,
-            processes,
-            status: status.into(),
-            truncated: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_truncated(mut self, value: bool) -> Self {
-        self.truncated = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_truncated(mut self) -> Self {
-        self.truncated = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsResponsePortsItem {
-    #[serde(rename = "address")]
-    #[serde(deserialize_with = "crate::required")]
-    pub address: String,
-
-    #[serde(rename = "first_seen_at")]
-    #[serde(deserialize_with = "crate::required")]
-    pub first_seen_at: String,
-
-    #[serde(rename = "pid")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub pid: crate::Field<crate::Pid>,
-
-    #[serde(rename = "port")]
-    #[serde(deserialize_with = "crate::required")]
-    pub port: u64,
-
-    #[serde(rename = "protocol")]
-    #[serde(deserialize_with = "crate::required")]
-    pub protocol: String,
-}
-
-impl ComSuperlogicalTerminalPortsResponsePortsItem {
-    pub fn new(
-        address: impl Into<String>,
-        first_seen_at: impl Into<String>,
-        port: u64,
-        protocol: impl Into<String>,
-    ) -> Self {
-        Self {
-            address: address.into(),
-            first_seen_at: first_seen_at.into(),
-            pid: crate::Field::Missing,
-            port,
-            protocol: protocol.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_pid(mut self, value: impl Into<crate::Pid>) -> Self {
-        self.pid = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_pid(mut self) -> Self {
-        self.pid = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPortsResponseProcessesItem {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalPortsResponseProcessesItem {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessChangedPayload {
-    #[serde(rename = "ancestors")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub ancestors:
-        crate::Field<Option<Vec<ComSuperlogicalTerminalProcessChangedPayloadAncestorsItem>>>,
-
-    #[serde(rename = "foreground")]
-    #[serde(deserialize_with = "crate::required")]
-    pub foreground: Option<ComSuperlogicalTerminalProcessChangedPayloadForeground>,
-
-    #[serde(rename = "generation")]
-    #[serde(deserialize_with = "crate::required")]
-    pub generation: u64,
-}
-
-impl ComSuperlogicalTerminalProcessChangedPayload {
-    pub fn new(
-        foreground: impl Into<Option<ComSuperlogicalTerminalProcessChangedPayloadForeground>>,
-        generation: u64,
-    ) -> Self {
-        Self {
-            ancestors: crate::Field::Missing,
-            foreground: foreground.into(),
-            generation,
-        }
-    }
-
-    #[must_use]
-    pub fn with_ancestors(
-        mut self,
-        value: impl Into<Option<Vec<ComSuperlogicalTerminalProcessChangedPayloadAncestorsItem>>>,
-    ) -> Self {
-        self.ancestors = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_ancestors(mut self) -> Self {
-        self.ancestors = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessChangedPayloadAncestorsItem {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalProcessChangedPayloadAncestorsItem {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessChangedPayloadForeground {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalProcessChangedPayloadForeground {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalProcessRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalProcessRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalProcessRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessRequestArgs {}
-
-impl ComSuperlogicalTerminalProcessRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalProcessRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessResponse {
-    #[serde(rename = "ancestors")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub ancestors: crate::Field<Option<Vec<ComSuperlogicalTerminalProcessResponseAncestorsItem>>>,
-
-    #[serde(rename = "child")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub child: crate::Field<Option<ComSuperlogicalTerminalProcessResponseChild>>,
-
-    #[serde(rename = "foreground")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub foreground: crate::Field<Option<ComSuperlogicalTerminalProcessResponseForeground>>,
-
-    #[serde(rename = "home")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub home: crate::Field<String>,
-
-    #[serde(rename = "last_exit")]
-    #[serde(deserialize_with = "crate::required")]
-    pub last_exit: Option<ComSuperlogicalTerminalProcessResponseLastExit>,
-}
-
-impl ComSuperlogicalTerminalProcessResponse {
-    pub fn new(
-        last_exit: impl Into<Option<ComSuperlogicalTerminalProcessResponseLastExit>>,
-    ) -> Self {
-        Self {
-            ancestors: crate::Field::Missing,
-            child: crate::Field::Missing,
-            foreground: crate::Field::Missing,
-            home: crate::Field::Missing,
-            last_exit: last_exit.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_ancestors(
-        mut self,
-        value: impl Into<Option<Vec<ComSuperlogicalTerminalProcessResponseAncestorsItem>>>,
-    ) -> Self {
-        self.ancestors = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_ancestors(mut self) -> Self {
-        self.ancestors = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_child(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalProcessResponseChild>>,
-    ) -> Self {
-        self.child = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_child(mut self) -> Self {
-        self.child = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_foreground(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalProcessResponseForeground>>,
-    ) -> Self {
-        self.foreground = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_foreground(mut self) -> Self {
-        self.foreground = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_home(mut self, value: impl Into<String>) -> Self {
-        self.home = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_home(mut self) -> Self {
-        self.home = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessResponseAncestorsItem {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalProcessResponseAncestorsItem {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessResponseChild {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalProcessResponseChild {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessResponseForeground {
-    #[serde(rename = "argv0")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub argv0: crate::Field<String>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "invoked_path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub invoked_path: crate::Field<String>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<String>,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-
-    #[serde(rename = "script")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub script: crate::Field<String>,
-
-    #[serde(rename = "user")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user: crate::Field<String>,
-
-    #[serde(rename = "user_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub user_id: crate::Uid,
-}
-
-impl ComSuperlogicalTerminalProcessResponseForeground {
-    pub fn new(
-        name: impl Into<String>,
-        pid: impl Into<crate::Pid>,
-        user_id: impl Into<crate::Uid>,
-    ) -> Self {
-        Self {
-            argv0: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            invoked_path: crate::Field::Missing,
-            name: name.into(),
-            path: crate::Field::Missing,
-            pid: pid.into(),
-            script: crate::Field::Missing,
-            user: crate::Field::Missing,
-            user_id: user_id.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
-        self.argv0 = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_argv0(mut self) -> Self {
-        self.argv0 = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
-        self.invoked_path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_invoked_path(mut self) -> Self {
-        self.invoked_path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<String>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_script(mut self, value: impl Into<String>) -> Self {
-        self.script = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_script(mut self) -> Self {
-        self.script = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user(mut self, value: impl Into<String>) -> Self {
-        self.user = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user(mut self) -> Self {
-        self.user = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProcessResponseLastExit {
-    #[serde(rename = "error")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub error: crate::Field<String>,
-
-    #[serde(rename = "exit_code")]
-    #[serde(deserialize_with = "crate::required")]
-    pub exit_code: crate::Integer,
-}
-
-impl ComSuperlogicalTerminalProcessResponseLastExit {
-    pub fn new(exit_code: impl Into<crate::Integer>) -> Self {
-        Self {
-            error: crate::Field::Missing,
-            exit_code: exit_code.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_error(mut self, value: impl Into<String>) -> Self {
-        self.error = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_error(mut self) -> Self {
-        self.error = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusChangedPayload {
-    #[serde(rename = "id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub id: String,
-
-    #[serde(rename = "reason")]
-    #[serde(deserialize_with = "crate::required")]
-    pub reason: String,
-
-    #[serde(rename = "record")]
-    #[serde(deserialize_with = "crate::required")]
-    pub record: ComSuperlogicalTerminalProgramStatusChangedPayloadRecord,
-}
-
-impl ComSuperlogicalTerminalProgramStatusChangedPayload {
-    pub fn new(
-        id: impl Into<String>,
-        reason: impl Into<String>,
-        record: ComSuperlogicalTerminalProgramStatusChangedPayloadRecord,
-    ) -> Self {
-        Self {
-            id: id.into(),
-            reason: reason.into(),
-            record,
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusChangedPayloadRecord {
-    #[serde(rename = "app")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub app: crate::Field<String>,
-
-    #[serde(rename = "effective_app")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub effective_app: crate::Field<String>,
-
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<String>,
-
-    #[serde(rename = "kind")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub kind: crate::Field<crate::BlockedKind>,
-
-    #[serde(rename = "msg")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub msg: crate::Field<String>,
-
-    #[serde(rename = "owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub owner: crate::Field<Option<ComSuperlogicalTerminalProgramStatusChangedPayloadRecordOwner>>,
-
-    #[serde(rename = "progress")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub progress: crate::Field<Option<u64>>,
-
-    #[serde(rename = "state")]
-    #[serde(deserialize_with = "crate::required")]
-    pub state: String,
-
-    #[serde(rename = "title")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub title: crate::Field<String>,
-
-    #[serde(rename = "updated_at")]
-    #[serde(deserialize_with = "crate::required")]
-    pub updated_at: String,
-}
-
-impl ComSuperlogicalTerminalProgramStatusChangedPayloadRecord {
-    pub fn new(state: impl Into<String>, updated_at: impl Into<String>) -> Self {
-        Self {
-            app: crate::Field::Missing,
-            effective_app: crate::Field::Missing,
-            id: crate::Field::Missing,
-            kind: crate::Field::Missing,
-            msg: crate::Field::Missing,
-            owner: crate::Field::Missing,
-            progress: crate::Field::Missing,
-            state: state.into(),
-            title: crate::Field::Missing,
-            updated_at: updated_at.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_app(mut self, value: impl Into<String>) -> Self {
-        self.app = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_app(mut self) -> Self {
-        self.app = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_effective_app(mut self, value: impl Into<String>) -> Self {
-        self.effective_app = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_effective_app(mut self) -> Self {
-        self.effective_app = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: impl Into<String>) -> Self {
-        self.id = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_kind(mut self, value: crate::BlockedKind) -> Self {
-        self.kind = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_kind(mut self) -> Self {
-        self.kind = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_msg(mut self, value: impl Into<String>) -> Self {
-        self.msg = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_msg(mut self) -> Self {
-        self.msg = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_owner(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalProgramStatusChangedPayloadRecordOwner>>,
-    ) -> Self {
-        self.owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_owner(mut self) -> Self {
-        self.owner = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_progress(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.progress = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_progress(mut self) -> Self {
-        self.progress = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_title(mut self, value: impl Into<String>) -> Self {
-        self.title = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_title(mut self) -> Self {
-        self.title = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusChangedPayloadRecordOwner {
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-}
-
-impl ComSuperlogicalTerminalProgramStatusChangedPayloadRecordOwner {
-    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
-        Self {
-            name: name.into(),
-            pid: pid.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusRemovedPayload {
-    #[serde(rename = "ids")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ids: Vec<String>,
-
-    #[serde(rename = "reason")]
-    #[serde(deserialize_with = "crate::required")]
-    pub reason: String,
-}
-
-impl ComSuperlogicalTerminalProgramStatusRemovedPayload {
-    pub fn new(ids: Vec<String>, reason: impl Into<String>) -> Self {
-        Self {
-            ids,
-            reason: reason.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalProgramStatusRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalProgramStatusRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalProgramStatusRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusRequestArgs {}
-
-impl ComSuperlogicalTerminalProgramStatusRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalProgramStatusRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusResponse {
-    #[serde(rename = "records")]
-    #[serde(deserialize_with = "crate::required")]
-    pub records: Vec<ComSuperlogicalTerminalProgramStatusResponseRecordsItem>,
-}
-
-impl ComSuperlogicalTerminalProgramStatusResponse {
-    pub fn new(records: Vec<ComSuperlogicalTerminalProgramStatusResponseRecordsItem>) -> Self {
-        Self { records }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusResponseRecordsItem {
-    #[serde(rename = "app")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub app: crate::Field<String>,
-
-    #[serde(rename = "effective_app")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub effective_app: crate::Field<String>,
-
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<String>,
-
-    #[serde(rename = "kind")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub kind: crate::Field<crate::BlockedKind>,
-
-    #[serde(rename = "msg")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub msg: crate::Field<String>,
-
-    #[serde(rename = "owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub owner: crate::Field<Option<ComSuperlogicalTerminalProgramStatusResponseRecordsItemOwner>>,
-
-    #[serde(rename = "progress")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub progress: crate::Field<Option<u64>>,
-
-    #[serde(rename = "state")]
-    #[serde(deserialize_with = "crate::required")]
-    pub state: String,
-
-    #[serde(rename = "title")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub title: crate::Field<String>,
-
-    #[serde(rename = "updated_at")]
-    #[serde(deserialize_with = "crate::required")]
-    pub updated_at: String,
-}
-
-impl ComSuperlogicalTerminalProgramStatusResponseRecordsItem {
-    pub fn new(state: impl Into<String>, updated_at: impl Into<String>) -> Self {
-        Self {
-            app: crate::Field::Missing,
-            effective_app: crate::Field::Missing,
-            id: crate::Field::Missing,
-            kind: crate::Field::Missing,
-            msg: crate::Field::Missing,
-            owner: crate::Field::Missing,
-            progress: crate::Field::Missing,
-            state: state.into(),
-            title: crate::Field::Missing,
-            updated_at: updated_at.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_app(mut self, value: impl Into<String>) -> Self {
-        self.app = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_app(mut self) -> Self {
-        self.app = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_effective_app(mut self, value: impl Into<String>) -> Self {
-        self.effective_app = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_effective_app(mut self) -> Self {
-        self.effective_app = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: impl Into<String>) -> Self {
-        self.id = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_kind(mut self, value: crate::BlockedKind) -> Self {
-        self.kind = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_kind(mut self) -> Self {
-        self.kind = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_msg(mut self, value: impl Into<String>) -> Self {
-        self.msg = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_msg(mut self) -> Self {
-        self.msg = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_owner(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalProgramStatusResponseRecordsItemOwner>>,
-    ) -> Self {
-        self.owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_owner(mut self) -> Self {
-        self.owner = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_progress(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.progress = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_progress(mut self) -> Self {
-        self.progress = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_title(mut self, value: impl Into<String>) -> Self {
-        self.title = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_title(mut self) -> Self {
-        self.title = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgramStatusResponseRecordsItemOwner {
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-}
-
-impl ComSuperlogicalTerminalProgramStatusResponseRecordsItemOwner {
-    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
-        Self {
-            name: name.into(),
-            pid: pid.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalProgressReportPayload {
-    #[serde(rename = "progress")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub progress: crate::Field<Option<u64>>,
-
-    #[serde(rename = "state")]
-    #[serde(deserialize_with = "crate::required")]
-    pub state: String,
-}
-
-impl ComSuperlogicalTerminalProgressReportPayload {
-    pub fn new(state: impl Into<String>) -> Self {
-        Self {
-            progress: crate::Field::Missing,
-            state: state.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_progress(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.progress = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_progress(mut self) -> Self {
-        self.progress = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPwdChangedPayload {
-    #[serde(rename = "owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub owner: crate::Field<Option<ComSuperlogicalTerminalPwdChangedPayloadOwner>>,
-
-    #[serde(rename = "pwd")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pwd: String,
-}
-
-impl ComSuperlogicalTerminalPwdChangedPayload {
-    pub fn new(pwd: impl Into<String>) -> Self {
-        Self {
-            owner: crate::Field::Missing,
-            pwd: pwd.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_owner(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalPwdChangedPayloadOwner>>,
-    ) -> Self {
-        self.owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_owner(mut self) -> Self {
-        self.owner = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPwdChangedPayloadOwner {
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-}
-
-impl ComSuperlogicalTerminalPwdChangedPayloadOwner {
-    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
-        Self {
-            name: name.into(),
-            pid: pid.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPwdRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalPwdRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalPwdRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalPwdRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPwdRequestArgs {}
-
-impl ComSuperlogicalTerminalPwdRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalPwdRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPwdResponse {
-    #[serde(rename = "owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub owner: crate::Field<Option<ComSuperlogicalTerminalPwdResponseOwner>>,
-
-    #[serde(rename = "pwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub pwd: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalPwdResponse {
-    pub fn new() -> Self {
-        Self {
-            owner: crate::Field::Missing,
-            pwd: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_owner(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalPwdResponseOwner>>,
-    ) -> Self {
-        self.owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_owner(mut self) -> Self {
-        self.owner = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_pwd(mut self, value: impl Into<String>) -> Self {
-        self.pwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_pwd(mut self) -> Self {
-        self.pwd = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalPwdResponse {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalPwdResponseOwner {
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-}
-
-impl ComSuperlogicalTerminalPwdResponseOwner {
-    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
-        Self {
-            name: name.into(),
-            pid: pid.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalResetRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalResetRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalResetRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalResetRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalResetRequestArgs {}
-
-impl ComSuperlogicalTerminalResetRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalResetRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalResetResponse {}
-
-impl ComSuperlogicalTerminalResetResponse {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalResetResponse {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalResizeRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalResizeRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalResizeRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalResizeRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalResizeRequestArgs {
-    #[serde(rename = "cell_height_px")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cell_height_px: crate::Field<Option<u64>>,
-
-    #[serde(rename = "cell_width_px")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cell_width_px: crate::Field<Option<u64>>,
-
-    #[serde(rename = "columns")]
-    #[serde(deserialize_with = "crate::required")]
-    pub columns: u64,
-
-    #[serde(rename = "rows")]
-    #[serde(deserialize_with = "crate::required")]
-    pub rows: u64,
-}
-
-impl ComSuperlogicalTerminalResizeRequestArgs {
-    pub fn new(columns: u64, rows: u64) -> Self {
-        Self {
-            cell_height_px: crate::Field::Missing,
-            cell_width_px: crate::Field::Missing,
-            columns,
-            rows,
-        }
-    }
-
-    #[must_use]
-    pub fn with_cell_height_px(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.cell_height_px = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cell_height_px(mut self) -> Self {
-        self.cell_height_px = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cell_width_px(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.cell_width_px = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cell_width_px(mut self) -> Self {
-        self.cell_width_px = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalResizeResponse {}
-
-impl ComSuperlogicalTerminalResizeResponse {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalResizeResponse {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSelectionCopiedPayload {
-    #[serde(rename = "bytes")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub bytes: crate::Field<crate::Integer>,
-
-    #[serde(rename = "id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub id: crate::Field<u64>,
-
-    #[serde(rename = "text")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub text: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalSelectionCopiedPayload {
-    pub fn new() -> Self {
-        Self {
-            bytes: crate::Field::Missing,
-            id: crate::Field::Missing,
-            text: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.bytes = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_bytes(mut self) -> Self {
-        self.bytes = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_id(mut self, value: u64) -> Self {
-        self.id = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_id(mut self) -> Self {
-        self.id = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_text(mut self, value: impl Into<String>) -> Self {
-        self.text = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_text(mut self) -> Self {
-        self.text = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalSelectionCopiedPayload {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSetThemeRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalSetThemeRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalSetThemeRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalSetThemeRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSetThemeRequestArgs {
-    #[serde(rename = "background")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub background: crate::Field<String>,
-
-    #[serde(rename = "cursor")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cursor: crate::Field<String>,
-
-    #[serde(rename = "foreground")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub foreground: crate::Field<String>,
-
-    #[serde(rename = "palette")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub palette: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "scheme")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub scheme: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalSetThemeRequestArgs {
-    pub fn new() -> Self {
-        Self {
-            background: crate::Field::Missing,
-            cursor: crate::Field::Missing,
-            foreground: crate::Field::Missing,
-            palette: crate::Field::Missing,
-            scheme: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_background(mut self, value: impl Into<String>) -> Self {
-        self.background = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_background(mut self) -> Self {
-        self.background = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cursor(mut self, value: impl Into<String>) -> Self {
-        self.cursor = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cursor(mut self) -> Self {
-        self.cursor = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_foreground(mut self, value: impl Into<String>) -> Self {
-        self.foreground = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_foreground(mut self) -> Self {
-        self.foreground = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_palette(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.palette = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_palette(mut self) -> Self {
-        self.palette = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_scheme(mut self, value: impl Into<String>) -> Self {
-        self.scheme = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_scheme(mut self) -> Self {
-        self.scheme = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalSetThemeRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSetThemeResponse {}
-
-impl ComSuperlogicalTerminalSetThemeResponse {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalSetThemeResponse {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalShellOptions {
-    #[serde(rename = "args")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub args: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "command")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub command: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "cwd")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cwd: crate::Field<String>,
-
-    #[serde(rename = "exit")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub exit: crate::Field<Option<ComSuperlogicalTerminalShellOptionsExit>>,
-
-    #[serde(rename = "initial_input")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub initial_input: crate::Field<String>,
-
-    #[serde(rename = "interactive")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub interactive: crate::Field<bool>,
-
-    #[serde(rename = "login")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub login: crate::Field<Option<bool>>,
-
-    #[serde(rename = "path_prepend")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path_prepend: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "shell")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub shell: crate::Field<String>,
-
-    #[serde(rename = "size")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub size: crate::Field<Option<ComSuperlogicalTerminalShellOptionsSize>>,
-
-    #[serde(rename = "theme")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub theme: crate::Field<ComSuperlogicalTerminalShellOptionsTheme>,
-}
-
-impl ComSuperlogicalTerminalShellOptions {
-    pub fn new() -> Self {
-        Self {
-            args: crate::Field::Missing,
-            command: crate::Field::Missing,
-            cwd: crate::Field::Missing,
-            exit: crate::Field::Missing,
-            initial_input: crate::Field::Missing,
-            interactive: crate::Field::Missing,
-            login: crate::Field::Missing,
-            path_prepend: crate::Field::Missing,
-            shell: crate::Field::Missing,
-            size: crate::Field::Missing,
-            theme: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_args(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.args = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_args(mut self) -> Self {
-        self.args = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_command(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.command = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_command(mut self) -> Self {
-        self.command = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
-        self.cwd = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cwd(mut self) -> Self {
-        self.cwd = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_exit(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalShellOptionsExit>>,
-    ) -> Self {
-        self.exit = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_exit(mut self) -> Self {
-        self.exit = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_initial_input(mut self, value: impl Into<String>) -> Self {
-        self.initial_input = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_initial_input(mut self) -> Self {
-        self.initial_input = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_interactive(mut self, value: bool) -> Self {
-        self.interactive = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_interactive(mut self) -> Self {
-        self.interactive = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_login(mut self, value: impl Into<Option<bool>>) -> Self {
-        self.login = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_login(mut self) -> Self {
-        self.login = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path_prepend(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.path_prepend = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path_prepend(mut self) -> Self {
-        self.path_prepend = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_shell(mut self, value: impl Into<String>) -> Self {
-        self.shell = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_shell(mut self) -> Self {
-        self.shell = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_size(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalShellOptionsSize>>,
-    ) -> Self {
-        self.size = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_size(mut self) -> Self {
-        self.size = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_theme(mut self, value: ComSuperlogicalTerminalShellOptionsTheme) -> Self {
-        self.theme = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_theme(mut self) -> Self {
-        self.theme = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalShellOptions {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalShellOptionsExit {
-    #[serde(rename = "on_completion")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub on_completion: crate::Field<Option<bool>>,
-
-    #[serde(rename = "quick_exit_threshold_ms")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub quick_exit_threshold_ms: crate::Field<Option<u64>>,
-}
-
-impl ComSuperlogicalTerminalShellOptionsExit {
-    pub fn new() -> Self {
-        Self {
-            on_completion: crate::Field::Missing,
-            quick_exit_threshold_ms: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_on_completion(mut self, value: impl Into<Option<bool>>) -> Self {
-        self.on_completion = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_on_completion(mut self) -> Self {
-        self.on_completion = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_quick_exit_threshold_ms(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.quick_exit_threshold_ms = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_quick_exit_threshold_ms(mut self) -> Self {
-        self.quick_exit_threshold_ms = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalShellOptionsExit {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalShellOptionsSize {
-    #[serde(rename = "cell_height_px")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cell_height_px: crate::Field<Option<u64>>,
-
-    #[serde(rename = "cell_width_px")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cell_width_px: crate::Field<Option<u64>>,
-
-    #[serde(rename = "columns")]
-    #[serde(deserialize_with = "crate::required")]
-    pub columns: u64,
-
-    #[serde(rename = "rows")]
-    #[serde(deserialize_with = "crate::required")]
-    pub rows: u64,
-}
-
-impl ComSuperlogicalTerminalShellOptionsSize {
-    pub fn new(columns: u64, rows: u64) -> Self {
-        Self {
-            cell_height_px: crate::Field::Missing,
-            cell_width_px: crate::Field::Missing,
-            columns,
-            rows,
-        }
-    }
-
-    #[must_use]
-    pub fn with_cell_height_px(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.cell_height_px = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cell_height_px(mut self) -> Self {
-        self.cell_height_px = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cell_width_px(mut self, value: impl Into<Option<u64>>) -> Self {
-        self.cell_width_px = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cell_width_px(mut self) -> Self {
-        self.cell_width_px = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalShellOptionsTheme {
-    #[serde(rename = "background")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub background: crate::Field<String>,
-
-    #[serde(rename = "cursor")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub cursor: crate::Field<String>,
-
-    #[serde(rename = "foreground")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub foreground: crate::Field<String>,
-
-    #[serde(rename = "palette")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub palette: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "scheme")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub scheme: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalShellOptionsTheme {
-    pub fn new() -> Self {
-        Self {
-            background: crate::Field::Missing,
-            cursor: crate::Field::Missing,
-            foreground: crate::Field::Missing,
-            palette: crate::Field::Missing,
-            scheme: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_background(mut self, value: impl Into<String>) -> Self {
-        self.background = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_background(mut self) -> Self {
-        self.background = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_cursor(mut self, value: impl Into<String>) -> Self {
-        self.cursor = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_cursor(mut self) -> Self {
-        self.cursor = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_foreground(mut self, value: impl Into<String>) -> Self {
-        self.foreground = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_foreground(mut self) -> Self {
-        self.foreground = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_palette(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.palette = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_palette(mut self) -> Self {
-        self.palette = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_scheme(mut self, value: impl Into<String>) -> Self {
-        self.scheme = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_scheme(mut self) -> Self {
-        self.scheme = crate::Field::Missing;
-        self
-    }
-}
-
-impl Default for ComSuperlogicalTerminalShellOptionsTheme {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeChangedPayload {
-    #[serde(rename = "cell_height_px")]
-    #[serde(deserialize_with = "crate::required")]
-    pub cell_height_px: u64,
-
-    #[serde(rename = "cell_width_px")]
-    #[serde(deserialize_with = "crate::required")]
-    pub cell_width_px: u64,
-
-    #[serde(rename = "columns")]
-    #[serde(deserialize_with = "crate::required")]
-    pub columns: u64,
-
-    #[serde(rename = "owner")]
-    #[serde(deserialize_with = "crate::required")]
-    pub owner: ComSuperlogicalTerminalSizeChangedPayloadOwner,
-
-    #[serde(rename = "principal")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub principal: crate::Field<ComSuperlogicalTerminalSizeChangedPayloadPrincipal>,
-
-    #[serde(rename = "rows")]
-    #[serde(deserialize_with = "crate::required")]
-    pub rows: u64,
-}
-
-impl ComSuperlogicalTerminalSizeChangedPayload {
-    pub fn new(
-        cell_height_px: u64,
-        cell_width_px: u64,
-        columns: u64,
-        owner: ComSuperlogicalTerminalSizeChangedPayloadOwner,
-        rows: u64,
-    ) -> Self {
-        Self {
-            cell_height_px,
-            cell_width_px,
-            columns,
-            owner,
-            principal: crate::Field::Missing,
-            rows,
-        }
-    }
-
-    #[must_use]
-    pub fn with_principal(
-        mut self,
-        value: ComSuperlogicalTerminalSizeChangedPayloadPrincipal,
-    ) -> Self {
-        self.principal = crate::Field::Present(value);
-        self
-    }
-
-    #[must_use]
-    pub fn without_principal(mut self) -> Self {
-        self.principal = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeChangedPayloadOwner {}
-
-impl ComSuperlogicalTerminalSizeChangedPayloadOwner {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalSizeChangedPayloadOwner {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeChangedPayloadPrincipal {
-    #[serde(rename = "display")]
-    #[serde(deserialize_with = "crate::required")]
-    pub display: String,
-
-    #[serde(rename = "gid")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub gid: crate::Field<Option<crate::Gid>>,
-
-    #[serde(rename = "kind")]
-    #[serde(deserialize_with = "crate::required")]
-    pub kind: crate::PrincipalKind,
-
-    #[serde(rename = "login_name")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub login_name: crate::Field<String>,
-
-    #[serde(rename = "node")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub node: crate::Field<String>,
-
-    #[serde(rename = "path")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub path: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "pid")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub pid: crate::Field<Option<crate::Pid>>,
-
-    #[serde(rename = "remote_addr")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub remote_addr: crate::Field<String>,
-
-    #[serde(rename = "sid")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub sid: crate::Field<String>,
-
-    #[serde(rename = "tags")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub tags: crate::Field<Option<Vec<String>>>,
-
-    #[serde(rename = "transport")]
-    #[serde(deserialize_with = "crate::required")]
-    pub transport: String,
-
-    #[serde(rename = "uid")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub uid: crate::Field<Option<crate::Uid>>,
-
-    #[serde(rename = "user_id")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub user_id: crate::Field<String>,
-}
-
-impl ComSuperlogicalTerminalSizeChangedPayloadPrincipal {
-    pub fn new(
-        display: impl Into<String>,
-        kind: crate::PrincipalKind,
-        transport: impl Into<String>,
-    ) -> Self {
-        Self {
-            display: display.into(),
-            gid: crate::Field::Missing,
-            kind,
-            login_name: crate::Field::Missing,
-            node: crate::Field::Missing,
-            path: crate::Field::Missing,
-            pid: crate::Field::Missing,
-            remote_addr: crate::Field::Missing,
-            sid: crate::Field::Missing,
-            tags: crate::Field::Missing,
-            transport: transport.into(),
-            uid: crate::Field::Missing,
-            user_id: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_gid(mut self, value: impl Into<Option<crate::Gid>>) -> Self {
-        self.gid = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_gid(mut self) -> Self {
-        self.gid = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_login_name(mut self, value: impl Into<String>) -> Self {
-        self.login_name = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_login_name(mut self) -> Self {
-        self.login_name = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_node(mut self, value: impl Into<String>) -> Self {
-        self.node = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_node(mut self) -> Self {
-        self.node = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_path(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.path = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_path(mut self) -> Self {
-        self.path = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_pid(mut self, value: impl Into<Option<crate::Pid>>) -> Self {
-        self.pid = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_pid(mut self) -> Self {
-        self.pid = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_remote_addr(mut self, value: impl Into<String>) -> Self {
-        self.remote_addr = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_remote_addr(mut self) -> Self {
-        self.remote_addr = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_sid(mut self, value: impl Into<String>) -> Self {
-        self.sid = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_sid(mut self) -> Self {
-        self.sid = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_tags(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
-        self.tags = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_tags(mut self) -> Self {
-        self.tags = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_uid(mut self, value: impl Into<Option<crate::Uid>>) -> Self {
-        self.uid = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_uid(mut self) -> Self {
-        self.uid = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_user_id(mut self, value: impl Into<String>) -> Self {
-        self.user_id = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_user_id(mut self) -> Self {
-        self.user_id = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalSizeRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalSizeRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalSizeRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeRequestArgs {}
-
-impl ComSuperlogicalTerminalSizeRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalSizeRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeResponse {
-    #[serde(rename = "cell_height_px")]
-    #[serde(deserialize_with = "crate::required")]
-    pub cell_height_px: u64,
-
-    #[serde(rename = "cell_width_px")]
-    #[serde(deserialize_with = "crate::required")]
-    pub cell_width_px: u64,
-
-    #[serde(rename = "columns")]
-    #[serde(deserialize_with = "crate::required")]
-    pub columns: u64,
-
-    #[serde(rename = "desired")]
-    #[serde(deserialize_with = "crate::required")]
-    pub desired: Vec<ComSuperlogicalTerminalSizeResponseDesiredItem>,
-
-    #[serde(rename = "owner")]
-    #[serde(deserialize_with = "crate::required")]
-    pub owner: Option<String>,
-
-    #[serde(rename = "rows")]
-    #[serde(deserialize_with = "crate::required")]
-    pub rows: u64,
-}
-
-impl ComSuperlogicalTerminalSizeResponse {
-    pub fn new(
-        cell_height_px: u64,
-        cell_width_px: u64,
-        columns: u64,
-        desired: Vec<ComSuperlogicalTerminalSizeResponseDesiredItem>,
-        owner: impl Into<Option<String>>,
-        rows: u64,
-    ) -> Self {
-        Self {
-            cell_height_px,
-            cell_width_px,
-            columns,
-            desired,
-            owner: owner.into(),
-            rows,
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalSizeResponseDesiredItem {
-    #[serde(rename = "client_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub client_id: Option<String>,
-
-    #[serde(rename = "columns")]
-    #[serde(deserialize_with = "crate::required")]
-    pub columns: u64,
-
-    #[serde(rename = "rows")]
-    #[serde(deserialize_with = "crate::required")]
-    pub rows: u64,
-
-    #[serde(rename = "updated_at")]
-    #[serde(deserialize_with = "crate::required")]
-    pub updated_at: String,
-}
-
-impl ComSuperlogicalTerminalSizeResponseDesiredItem {
-    pub fn new(
-        client_id: impl Into<Option<String>>,
-        columns: u64,
-        rows: u64,
-        updated_at: impl Into<String>,
-    ) -> Self {
-        Self {
-            client_id: client_id.into(),
-            columns,
-            rows,
-            updated_at: updated_at.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalTitleChangedPayload {
-    #[serde(rename = "owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub owner: crate::Field<Option<ComSuperlogicalTerminalTitleChangedPayloadOwner>>,
-
-    #[serde(rename = "title")]
-    #[serde(deserialize_with = "crate::required")]
-    pub title: String,
-}
-
-impl ComSuperlogicalTerminalTitleChangedPayload {
-    pub fn new(title: impl Into<String>) -> Self {
-        Self {
-            owner: crate::Field::Missing,
-            title: title.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_owner(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalTitleChangedPayloadOwner>>,
-    ) -> Self {
-        self.owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_owner(mut self) -> Self {
-        self.owner = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalTitleChangedPayloadOwner {
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-}
-
-impl ComSuperlogicalTerminalTitleChangedPayloadOwner {
-    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
-        Self {
-            name: name.into(),
-            pid: pid.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalTitleRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalTitleRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalTitleRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalTitleRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalTitleRequestArgs {}
-
-impl ComSuperlogicalTerminalTitleRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTerminalTitleRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalTitleResponse {
-    #[serde(rename = "owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub owner: crate::Field<Option<ComSuperlogicalTerminalTitleResponseOwner>>,
-
-    #[serde(rename = "title")]
-    #[serde(deserialize_with = "crate::required")]
-    pub title: String,
-}
-
-impl ComSuperlogicalTerminalTitleResponse {
-    pub fn new(title: impl Into<String>) -> Self {
-        Self {
-            owner: crate::Field::Missing,
-            title: title.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_owner(
-        mut self,
-        value: impl Into<Option<ComSuperlogicalTerminalTitleResponseOwner>>,
-    ) -> Self {
-        self.owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_owner(mut self) -> Self {
-        self.owner = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalTitleResponseOwner {
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "pid")]
-    #[serde(deserialize_with = "crate::required")]
-    pub pid: crate::Pid,
-}
-
-impl ComSuperlogicalTerminalTitleResponseOwner {
-    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
-        Self {
-            name: name.into(),
-            pid: pid.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalUploadBeginRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalUploadBeginRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalUploadBeginRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalUploadBeginRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalUploadBeginRequestArgs {
-    #[serde(rename = "batch")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub batch: crate::Field<String>,
-
-    #[serde(rename = "count")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub count: crate::Field<crate::Integer>,
-
-    #[serde(rename = "index")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub index: crate::Field<crate::Integer>,
-
-    #[serde(rename = "name")]
-    #[serde(deserialize_with = "crate::required")]
-    pub name: String,
-
-    #[serde(rename = "ref")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ref_: String,
-
-    #[serde(rename = "size")]
-    #[serde(deserialize_with = "crate::required")]
-    pub size: crate::Integer,
-}
-
-impl ComSuperlogicalTerminalUploadBeginRequestArgs {
-    pub fn new(
-        name: impl Into<String>,
-        ref_: impl Into<String>,
-        size: impl Into<crate::Integer>,
-    ) -> Self {
-        Self {
-            batch: crate::Field::Missing,
-            count: crate::Field::Missing,
-            index: crate::Field::Missing,
-            name: name.into(),
-            ref_: ref_.into(),
-            size: size.into(),
-        }
-    }
-
-    #[must_use]
-    pub fn with_batch(mut self, value: impl Into<String>) -> Self {
-        self.batch = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_batch(mut self) -> Self {
-        self.batch = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_count(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.count = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_count(mut self) -> Self {
-        self.count = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_index(mut self, value: impl Into<crate::Integer>) -> Self {
-        self.index = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_index(mut self) -> Self {
-        self.index = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalUploadBeginResponse {
-    #[serde(rename = "expires_in_ms")]
-    #[serde(deserialize_with = "crate::required")]
-    pub expires_in_ms: u64,
-
-    #[serde(rename = "ticket")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ticket: String,
-}
-
-impl ComSuperlogicalTerminalUploadBeginResponse {
-    pub fn new(expires_in_ms: u64, ticket: impl Into<String>) -> Self {
-        Self {
-            expires_in_ms,
-            ticket: ticket.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalUrlClickedPayload {
-    #[serde(rename = "url")]
-    #[serde(deserialize_with = "crate::required")]
-    pub url: String,
-}
-
-impl ComSuperlogicalTerminalUrlClickedPayload {
-    pub fn new(url: impl Into<String>) -> Self {
-        Self { url: url.into() }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalWriteRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTerminalWriteRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTerminalWriteRequest {
-    pub fn new(
-        args: ComSuperlogicalTerminalWriteRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalWriteRequestArgs {
-    #[serde(rename = "data")]
-    #[serde(deserialize_with = "crate::required")]
-    pub data: String,
-}
-
-impl ComSuperlogicalTerminalWriteRequestArgs {
-    pub fn new(data: impl Into<String>) -> Self {
-        Self { data: data.into() }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTerminalWriteResponse {
-    #[serde(rename = "bytes_written")]
-    #[serde(deserialize_with = "crate::required")]
-    pub bytes_written: crate::Integer,
-}
-
-impl ComSuperlogicalTerminalWriteResponse {
-    pub fn new(bytes_written: impl Into<crate::Integer>) -> Self {
-        Self {
-            bytes_written: bytes_written.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTunnelConnectionRequestedPayload {
-    #[serde(rename = "client")]
-    #[serde(deserialize_with = "crate::required")]
-    pub client: String,
-
-    #[serde(rename = "peer")]
-    #[serde(deserialize_with = "crate::required")]
-    pub peer: String,
-
-    #[serde(rename = "ref")]
-    #[serde(deserialize_with = "crate::required")]
-    pub ref_: String,
-}
-
-impl ComSuperlogicalTunnelConnectionRequestedPayload {
-    pub fn new(
-        client: impl Into<String>,
-        peer: impl Into<String>,
-        ref_: impl Into<String>,
-    ) -> Self {
-        Self {
-            client: client.into(),
-            peer: peer.into(),
-            ref_: ref_.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTunnelDialOptions {
-    #[serde(rename = "client_address")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_address: crate::Field<String>,
-
-    #[serde(rename = "host")]
-    #[serde(deserialize_with = "crate::required")]
-    pub host: String,
-
-    #[serde(rename = "port")]
-    #[serde(deserialize_with = "crate::required")]
-    pub port: u64,
-}
-
-impl ComSuperlogicalTunnelDialOptions {
-    pub fn new(host: impl Into<String>, port: u64) -> Self {
-        Self {
-            client_address: crate::Field::Missing,
-            host: host.into(),
-            port,
-        }
-    }
-
-    #[must_use]
-    pub fn with_client_address(mut self, value: impl Into<String>) -> Self {
-        self.client_address = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_client_address(mut self) -> Self {
-        self.client_address = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTunnelInfoRequest {
-    #[serde(rename = "args")]
-    #[serde(deserialize_with = "crate::required")]
-    pub args: ComSuperlogicalTunnelInfoRequestArgs,
-
-    #[serde(rename = "block_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub block_id: crate::BlockId,
-
-    #[serde(rename = "session_id")]
-    #[serde(deserialize_with = "crate::required")]
-    pub session_id: crate::SessionId,
-}
-
-impl ComSuperlogicalTunnelInfoRequest {
-    pub fn new(
-        args: ComSuperlogicalTunnelInfoRequestArgs,
-        block_id: impl Into<crate::BlockId>,
-        session_id: impl Into<crate::SessionId>,
-    ) -> Self {
-        Self {
-            args,
-            block_id: block_id.into(),
-            session_id: session_id.into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTunnelInfoRequestArgs {}
-
-impl ComSuperlogicalTunnelInfoRequestArgs {
-    pub fn new() -> Self {
-        Self {}
-    }
-}
-
-impl Default for ComSuperlogicalTunnelInfoRequestArgs {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTunnelInfoResponse {
-    #[serde(rename = "address")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub address: crate::Field<String>,
-
-    #[serde(rename = "client_address")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_address: crate::Field<String>,
-
-    #[serde(rename = "client_target")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_target: crate::Field<String>,
-
-    #[serde(rename = "connections")]
-    #[serde(deserialize_with = "crate::required")]
-    pub connections: crate::Integer,
-
-    #[serde(rename = "flavor")]
-    #[serde(deserialize_with = "crate::required")]
-    pub flavor: String,
-
-    #[serde(rename = "last_owner")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub last_owner: crate::Field<String>,
-
-    #[serde(rename = "target")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub target: crate::Field<String>,
-}
-
-impl ComSuperlogicalTunnelInfoResponse {
-    pub fn new(connections: impl Into<crate::Integer>, flavor: impl Into<String>) -> Self {
-        Self {
-            address: crate::Field::Missing,
-            client_address: crate::Field::Missing,
-            client_target: crate::Field::Missing,
-            connections: connections.into(),
-            flavor: flavor.into(),
-            last_owner: crate::Field::Missing,
-            target: crate::Field::Missing,
-        }
-    }
-
-    #[must_use]
-    pub fn with_address(mut self, value: impl Into<String>) -> Self {
-        self.address = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_address(mut self) -> Self {
-        self.address = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_client_address(mut self, value: impl Into<String>) -> Self {
-        self.client_address = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_client_address(mut self) -> Self {
-        self.client_address = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_client_target(mut self, value: impl Into<String>) -> Self {
-        self.client_target = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_client_target(mut self) -> Self {
-        self.client_target = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_last_owner(mut self, value: impl Into<String>) -> Self {
-        self.last_owner = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_last_owner(mut self) -> Self {
-        self.last_owner = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_target(mut self, value: impl Into<String>) -> Self {
-        self.target = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_target(mut self) -> Self {
-        self.target = crate::Field::Missing;
-        self
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct ComSuperlogicalTunnelListenOptions {
-    #[serde(rename = "address")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub address: crate::Field<String>,
-
-    #[serde(rename = "client_target")]
-    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_target: crate::Field<String>,
-
-    #[serde(rename = "port")]
-    #[serde(deserialize_with = "crate::required")]
-    pub port: u64,
-}
-
-impl ComSuperlogicalTunnelListenOptions {
-    pub fn new(port: u64) -> Self {
-        Self {
-            address: crate::Field::Missing,
-            client_target: crate::Field::Missing,
-            port,
-        }
-    }
-
-    #[must_use]
-    pub fn with_address(mut self, value: impl Into<String>) -> Self {
-        self.address = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_address(mut self) -> Self {
-        self.address = crate::Field::Missing;
-        self
-    }
-
-    #[must_use]
-    pub fn with_client_target(mut self, value: impl Into<String>) -> Self {
-        self.client_target = crate::Field::Present(value.into());
-        self
-    }
-
-    #[must_use]
-    pub fn without_client_target(mut self) -> Self {
-        self.client_target = crate::Field::Missing;
         self
     }
 }
@@ -10429,6 +4821,5585 @@ impl HostsRemoveResponse {
         Self {
             hash: hash.into(),
             removed,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexBellPayload {}
+
+impl RexBellPayload {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexBellPayload {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexBlobReadRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexBlobReadRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexBlobReadRequest {
+    pub fn new(
+        args: RexBlobReadRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexBlobReadRequestArgs {
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "max_bytes")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub max_bytes: crate::Field<crate::Integer>,
+
+    #[serde(rename = "offset")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub offset: crate::Field<crate::Integer>,
+}
+
+impl RexBlobReadRequestArgs {
+    pub fn new() -> Self {
+        Self {
+            id: crate::Field::Missing,
+            max_bytes: crate::Field::Missing,
+            offset: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_max_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.max_bytes = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_max_bytes(mut self) -> Self {
+        self.max_bytes = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_offset(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.offset = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_offset(mut self) -> Self {
+        self.offset = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexBlobReadRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexBlobReadResponse {
+    #[serde(rename = "data")]
+    #[serde(deserialize_with = "crate::required")]
+    pub data: String,
+
+    #[serde(rename = "eof")]
+    #[serde(deserialize_with = "crate::required")]
+    pub eof: bool,
+
+    #[serde(rename = "id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub id: u64,
+
+    #[serde(rename = "total")]
+    #[serde(deserialize_with = "crate::required")]
+    pub total: crate::Integer,
+}
+
+impl RexBlobReadResponse {
+    pub fn new(
+        data: impl Into<String>,
+        eof: bool,
+        id: u64,
+        total: impl Into<crate::Integer>,
+    ) -> Self {
+        Self {
+            data: data.into(),
+            eof,
+            id,
+            total: total.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexChildExitedPayload {
+    #[serde(rename = "error")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub error: crate::Field<String>,
+
+    #[serde(rename = "exit_code")]
+    #[serde(deserialize_with = "crate::required")]
+    pub exit_code: crate::Integer,
+}
+
+impl RexChildExitedPayload {
+    pub fn new(exit_code: impl Into<crate::Integer>) -> Self {
+        Self {
+            error: crate::Field::Missing,
+            exit_code: exit_code.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_error(mut self, value: impl Into<String>) -> Self {
+        self.error = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_error(mut self) -> Self {
+        self.error = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClearRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexClearRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexClearRequest {
+    pub fn new(
+        args: RexClearRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClearRequestArgs {}
+
+impl RexClearRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexClearRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClearResponse {}
+
+impl RexClearResponse {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexClearResponse {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClipboardReadRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexClipboardReadRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexClipboardReadRequest {
+    pub fn new(
+        args: RexClipboardReadRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClipboardReadRequestArgs {
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "max_bytes")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub max_bytes: crate::Field<crate::Integer>,
+
+    #[serde(rename = "offset")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub offset: crate::Field<crate::Integer>,
+}
+
+impl RexClipboardReadRequestArgs {
+    pub fn new() -> Self {
+        Self {
+            id: crate::Field::Missing,
+            max_bytes: crate::Field::Missing,
+            offset: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_max_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.max_bytes = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_max_bytes(mut self) -> Self {
+        self.max_bytes = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_offset(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.offset = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_offset(mut self) -> Self {
+        self.offset = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexClipboardReadRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClipboardReadResponse {
+    #[serde(rename = "data")]
+    #[serde(deserialize_with = "crate::required")]
+    pub data: String,
+
+    #[serde(rename = "eof")]
+    #[serde(deserialize_with = "crate::required")]
+    pub eof: bool,
+
+    #[serde(rename = "id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub id: u64,
+
+    #[serde(rename = "total")]
+    #[serde(deserialize_with = "crate::required")]
+    pub total: crate::Integer,
+}
+
+impl RexClipboardReadResponse {
+    pub fn new(
+        data: impl Into<String>,
+        eof: bool,
+        id: u64,
+        total: impl Into<crate::Integer>,
+    ) -> Self {
+        Self {
+            data: data.into(),
+            eof,
+            id,
+            total: total.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexClipboardWrittenPayload {
+    #[serde(rename = "bytes")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub bytes: crate::Field<crate::Integer>,
+
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "text")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub text: crate::Field<String>,
+}
+
+impl RexClipboardWrittenPayload {
+    pub fn new() -> Self {
+        Self {
+            bytes: crate::Field::Missing,
+            id: crate::Field::Missing,
+            text: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.bytes = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_bytes(mut self) -> Self {
+        self.bytes = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_text(mut self, value: impl Into<String>) -> Self {
+        self.text = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_text(mut self) -> Self {
+        self.text = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexClipboardWrittenPayload {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexConnectionRequestedPayload {
+    #[serde(rename = "client")]
+    #[serde(deserialize_with = "crate::required")]
+    pub client: String,
+
+    #[serde(rename = "peer")]
+    #[serde(deserialize_with = "crate::required")]
+    pub peer: String,
+
+    #[serde(rename = "ref")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ref_: String,
+}
+
+impl RexConnectionRequestedPayload {
+    pub fn new(
+        client: impl Into<String>,
+        peer: impl Into<String>,
+        ref_: impl Into<String>,
+    ) -> Self {
+        Self {
+            client: client.into(),
+            peer: peer.into(),
+            ref_: ref_.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexDesktopNotificationPayload {
+    #[serde(rename = "body")]
+    #[serde(deserialize_with = "crate::required")]
+    pub body: String,
+
+    #[serde(rename = "title")]
+    #[serde(deserialize_with = "crate::required")]
+    pub title: String,
+}
+
+impl RexDesktopNotificationPayload {
+    pub fn new(body: impl Into<String>, title: impl Into<String>) -> Self {
+        Self {
+            body: body.into(),
+            title: title.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexDialOptions {
+    #[serde(rename = "client_address")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub client_address: crate::Field<String>,
+
+    #[serde(rename = "host")]
+    #[serde(deserialize_with = "crate::required")]
+    pub host: String,
+
+    #[serde(rename = "port")]
+    #[serde(deserialize_with = "crate::required")]
+    pub port: u64,
+}
+
+impl RexDialOptions {
+    pub fn new(host: impl Into<String>, port: u64) -> Self {
+        Self {
+            client_address: crate::Field::Missing,
+            host: host.into(),
+            port,
+        }
+    }
+
+    #[must_use]
+    pub fn with_client_address(mut self, value: impl Into<String>) -> Self {
+        self.client_address = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_client_address(mut self) -> Self {
+        self.client_address = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexDownloadBeginRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexDownloadBeginRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexDownloadBeginRequest {
+    pub fn new(
+        args: RexDownloadBeginRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexDownloadBeginRequestArgs {
+    #[serde(rename = "if_none_match")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub if_none_match: crate::Field<String>,
+
+    #[serde(rename = "path")]
+    #[serde(deserialize_with = "crate::required")]
+    pub path: String,
+
+    #[serde(rename = "ref")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ref_: String,
+}
+
+impl RexDownloadBeginRequestArgs {
+    pub fn new(path: impl Into<String>, ref_: impl Into<String>) -> Self {
+        Self {
+            if_none_match: crate::Field::Missing,
+            path: path.into(),
+            ref_: ref_.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_if_none_match(mut self, value: impl Into<String>) -> Self {
+        self.if_none_match = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_if_none_match(mut self) -> Self {
+        self.if_none_match = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexDownloadBeginResponse {
+    #[serde(rename = "expires_in_ms")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub expires_in_ms: crate::Field<u64>,
+
+    #[serde(rename = "modified_at")]
+    #[serde(deserialize_with = "crate::required")]
+    pub modified_at: String,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "not_modified")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub not_modified: crate::Field<bool>,
+
+    #[serde(rename = "path")]
+    #[serde(deserialize_with = "crate::required")]
+    pub path: String,
+
+    #[serde(rename = "size")]
+    #[serde(deserialize_with = "crate::required")]
+    pub size: crate::Integer,
+
+    #[serde(rename = "ticket")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub ticket: crate::Field<String>,
+
+    #[serde(rename = "version")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub version: crate::Field<String>,
+}
+
+impl RexDownloadBeginResponse {
+    pub fn new(
+        modified_at: impl Into<String>,
+        name: impl Into<String>,
+        path: impl Into<String>,
+        size: impl Into<crate::Integer>,
+    ) -> Self {
+        Self {
+            expires_in_ms: crate::Field::Missing,
+            modified_at: modified_at.into(),
+            name: name.into(),
+            not_modified: crate::Field::Missing,
+            path: path.into(),
+            size: size.into(),
+            ticket: crate::Field::Missing,
+            version: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_expires_in_ms(mut self, value: u64) -> Self {
+        self.expires_in_ms = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_expires_in_ms(mut self) -> Self {
+        self.expires_in_ms = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_not_modified(mut self, value: bool) -> Self {
+        self.not_modified = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_not_modified(mut self) -> Self {
+        self.not_modified = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_ticket(mut self, value: impl Into<String>) -> Self {
+        self.ticket = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_ticket(mut self) -> Self {
+        self.ticket = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_version(mut self, value: impl Into<String>) -> Self {
+        self.version = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_version(mut self) -> Self {
+        self.version = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexFormatRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexFormatRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexFormatRequest {
+    pub fn new(
+        args: RexFormatRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexFormatRequestArgs {
+    #[serde(rename = "extra_charsets")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_charsets: crate::Field<bool>,
+
+    #[serde(rename = "extra_cursor")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_cursor: crate::Field<bool>,
+
+    #[serde(rename = "extra_hyperlink")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_hyperlink: crate::Field<bool>,
+
+    #[serde(rename = "extra_keyboard")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_keyboard: crate::Field<bool>,
+
+    #[serde(rename = "extra_kitty_keyboard")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_kitty_keyboard: crate::Field<bool>,
+
+    #[serde(rename = "extra_modes")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_modes: crate::Field<bool>,
+
+    #[serde(rename = "extra_palette")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_palette: crate::Field<bool>,
+
+    #[serde(rename = "extra_protection")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_protection: crate::Field<bool>,
+
+    #[serde(rename = "extra_pwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_pwd: crate::Field<bool>,
+
+    #[serde(rename = "extra_scrolling_region")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_scrolling_region: crate::Field<bool>,
+
+    #[serde(rename = "extra_style")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_style: crate::Field<bool>,
+
+    #[serde(rename = "extra_tabstops")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub extra_tabstops: crate::Field<bool>,
+
+    #[serde(rename = "format")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub format: crate::Field<crate::TerminalFormat>,
+
+    #[serde(rename = "max_bytes")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub max_bytes: crate::Field<crate::Integer>,
+
+    #[serde(rename = "trim")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub trim: crate::Field<bool>,
+
+    #[serde(rename = "unwrap")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub unwrap: crate::Field<bool>,
+}
+
+impl RexFormatRequestArgs {
+    pub fn new() -> Self {
+        Self {
+            extra_charsets: crate::Field::Missing,
+            extra_cursor: crate::Field::Missing,
+            extra_hyperlink: crate::Field::Missing,
+            extra_keyboard: crate::Field::Missing,
+            extra_kitty_keyboard: crate::Field::Missing,
+            extra_modes: crate::Field::Missing,
+            extra_palette: crate::Field::Missing,
+            extra_protection: crate::Field::Missing,
+            extra_pwd: crate::Field::Missing,
+            extra_scrolling_region: crate::Field::Missing,
+            extra_style: crate::Field::Missing,
+            extra_tabstops: crate::Field::Missing,
+            format: crate::Field::Missing,
+            max_bytes: crate::Field::Missing,
+            trim: crate::Field::Missing,
+            unwrap: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_extra_charsets(mut self, value: bool) -> Self {
+        self.extra_charsets = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_charsets(mut self) -> Self {
+        self.extra_charsets = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_cursor(mut self, value: bool) -> Self {
+        self.extra_cursor = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_cursor(mut self) -> Self {
+        self.extra_cursor = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_hyperlink(mut self, value: bool) -> Self {
+        self.extra_hyperlink = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_hyperlink(mut self) -> Self {
+        self.extra_hyperlink = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_keyboard(mut self, value: bool) -> Self {
+        self.extra_keyboard = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_keyboard(mut self) -> Self {
+        self.extra_keyboard = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_kitty_keyboard(mut self, value: bool) -> Self {
+        self.extra_kitty_keyboard = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_kitty_keyboard(mut self) -> Self {
+        self.extra_kitty_keyboard = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_modes(mut self, value: bool) -> Self {
+        self.extra_modes = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_modes(mut self) -> Self {
+        self.extra_modes = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_palette(mut self, value: bool) -> Self {
+        self.extra_palette = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_palette(mut self) -> Self {
+        self.extra_palette = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_protection(mut self, value: bool) -> Self {
+        self.extra_protection = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_protection(mut self) -> Self {
+        self.extra_protection = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_pwd(mut self, value: bool) -> Self {
+        self.extra_pwd = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_pwd(mut self) -> Self {
+        self.extra_pwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_scrolling_region(mut self, value: bool) -> Self {
+        self.extra_scrolling_region = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_scrolling_region(mut self) -> Self {
+        self.extra_scrolling_region = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_style(mut self, value: bool) -> Self {
+        self.extra_style = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_style(mut self) -> Self {
+        self.extra_style = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_extra_tabstops(mut self, value: bool) -> Self {
+        self.extra_tabstops = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_extra_tabstops(mut self) -> Self {
+        self.extra_tabstops = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_format(mut self, value: crate::TerminalFormat) -> Self {
+        self.format = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_format(mut self) -> Self {
+        self.format = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_max_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.max_bytes = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_max_bytes(mut self) -> Self {
+        self.max_bytes = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_trim(mut self, value: bool) -> Self {
+        self.trim = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_trim(mut self) -> Self {
+        self.trim = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_unwrap(mut self, value: bool) -> Self {
+        self.unwrap = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_unwrap(mut self) -> Self {
+        self.unwrap = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexFormatRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexFormatResponse {
+    #[serde(rename = "content")]
+    #[serde(deserialize_with = "crate::required")]
+    pub content: String,
+
+    #[serde(rename = "eof")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub eof: crate::Field<bool>,
+
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "total")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub total: crate::Field<crate::Integer>,
+}
+
+impl RexFormatResponse {
+    pub fn new(content: impl Into<String>) -> Self {
+        Self {
+            content: content.into(),
+            eof: crate::Field::Missing,
+            id: crate::Field::Missing,
+            total: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_eof(mut self, value: bool) -> Self {
+        self.eof = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_eof(mut self) -> Self {
+        self.eof = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_total(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.total = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_total(mut self) -> Self {
+        self.total = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexInfoRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexInfoRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexInfoRequest {
+    pub fn new(
+        args: RexInfoRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexInfoRequestArgs {}
+
+impl RexInfoRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexInfoRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexInfoResponse {
+    #[serde(rename = "address")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub address: crate::Field<String>,
+
+    #[serde(rename = "client_address")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub client_address: crate::Field<String>,
+
+    #[serde(rename = "client_target")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub client_target: crate::Field<String>,
+
+    #[serde(rename = "connections")]
+    #[serde(deserialize_with = "crate::required")]
+    pub connections: crate::Integer,
+
+    #[serde(rename = "flavor")]
+    #[serde(deserialize_with = "crate::required")]
+    pub flavor: String,
+
+    #[serde(rename = "last_owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub last_owner: crate::Field<String>,
+
+    #[serde(rename = "target")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub target: crate::Field<String>,
+}
+
+impl RexInfoResponse {
+    pub fn new(connections: impl Into<crate::Integer>, flavor: impl Into<String>) -> Self {
+        Self {
+            address: crate::Field::Missing,
+            client_address: crate::Field::Missing,
+            client_target: crate::Field::Missing,
+            connections: connections.into(),
+            flavor: flavor.into(),
+            last_owner: crate::Field::Missing,
+            target: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_address(mut self, value: impl Into<String>) -> Self {
+        self.address = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_address(mut self) -> Self {
+        self.address = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_client_address(mut self, value: impl Into<String>) -> Self {
+        self.client_address = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_client_address(mut self) -> Self {
+        self.client_address = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_client_target(mut self, value: impl Into<String>) -> Self {
+        self.client_target = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_client_target(mut self) -> Self {
+        self.client_target = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_last_owner(mut self, value: impl Into<String>) -> Self {
+        self.last_owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_last_owner(mut self) -> Self {
+        self.last_owner = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_target(mut self, value: impl Into<String>) -> Self {
+        self.target = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_target(mut self) -> Self {
+        self.target = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexInputModeRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexInputModeRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexInputModeRequest {
+    pub fn new(
+        args: RexInputModeRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexInputModeRequestArgs {}
+
+impl RexInputModeRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexInputModeRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexInputModeResponse {
+    #[serde(rename = "canonical")]
+    #[serde(deserialize_with = "crate::required")]
+    pub canonical: bool,
+
+    #[serde(rename = "echo")]
+    #[serde(deserialize_with = "crate::required")]
+    pub echo: bool,
+
+    #[serde(rename = "signals")]
+    #[serde(deserialize_with = "crate::required")]
+    pub signals: bool,
+}
+
+impl RexInputModeResponse {
+    pub fn new(canonical: bool, echo: bool, signals: bool) -> Self {
+        Self {
+            canonical,
+            echo,
+            signals,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexListDirRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexListDirRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexListDirRequest {
+    pub fn new(
+        args: RexListDirRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexListDirRequestArgs {
+    #[serde(rename = "files")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub files: crate::Field<bool>,
+
+    #[serde(rename = "limit")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub limit: crate::Field<crate::Integer>,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "prefix")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub prefix: crate::Field<String>,
+}
+
+impl RexListDirRequestArgs {
+    pub fn new() -> Self {
+        Self {
+            files: crate::Field::Missing,
+            limit: crate::Field::Missing,
+            path: crate::Field::Missing,
+            prefix: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_files(mut self, value: bool) -> Self {
+        self.files = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_files(mut self) -> Self {
+        self.files = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_limit(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.limit = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_limit(mut self) -> Self {
+        self.limit = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_prefix(mut self, value: impl Into<String>) -> Self {
+        self.prefix = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_prefix(mut self) -> Self {
+        self.prefix = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexListDirRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexListDirResponse {
+    #[serde(rename = "entries")]
+    #[serde(deserialize_with = "crate::required")]
+    pub entries: Option<Vec<RexListDirResponseEntriesItem>>,
+
+    #[serde(rename = "home")]
+    #[serde(deserialize_with = "crate::required")]
+    pub home: String,
+
+    #[serde(rename = "path")]
+    #[serde(deserialize_with = "crate::required")]
+    pub path: String,
+
+    #[serde(rename = "status")]
+    #[serde(deserialize_with = "crate::required")]
+    pub status: String,
+
+    #[serde(rename = "truncated")]
+    #[serde(deserialize_with = "crate::required")]
+    pub truncated: bool,
+}
+
+impl RexListDirResponse {
+    pub fn new(
+        entries: impl Into<Option<Vec<RexListDirResponseEntriesItem>>>,
+        home: impl Into<String>,
+        path: impl Into<String>,
+        status: impl Into<String>,
+        truncated: bool,
+    ) -> Self {
+        Self {
+            entries: entries.into(),
+            home: home.into(),
+            path: path.into(),
+            status: status.into(),
+            truncated,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexListDirResponseEntriesItem {
+    #[serde(rename = "file")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub file: crate::Field<bool>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "symlink")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub symlink: crate::Field<bool>,
+}
+
+impl RexListDirResponseEntriesItem {
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            file: crate::Field::Missing,
+            name: name.into(),
+            symlink: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_file(mut self, value: bool) -> Self {
+        self.file = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_file(mut self) -> Self {
+        self.file = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_symlink(mut self, value: bool) -> Self {
+        self.symlink = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_symlink(mut self) -> Self {
+        self.symlink = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexListenOptions {
+    #[serde(rename = "address")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub address: crate::Field<String>,
+
+    #[serde(rename = "client_target")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub client_target: crate::Field<String>,
+
+    #[serde(rename = "port")]
+    #[serde(deserialize_with = "crate::required")]
+    pub port: u64,
+}
+
+impl RexListenOptions {
+    pub fn new(port: u64) -> Self {
+        Self {
+            address: crate::Field::Missing,
+            client_target: crate::Field::Missing,
+            port,
+        }
+    }
+
+    #[must_use]
+    pub fn with_address(mut self, value: impl Into<String>) -> Self {
+        self.address = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_address(mut self) -> Self {
+        self.address = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_client_target(mut self, value: impl Into<String>) -> Self {
+        self.client_target = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_client_target(mut self) -> Self {
+        self.client_target = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexModesRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexModesRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexModesRequest {
+    pub fn new(
+        args: RexModesRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexModesRequestArgs {}
+
+impl RexModesRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexModesRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexModesResponse {
+    #[serde(rename = "modes")]
+    #[serde(deserialize_with = "crate::required")]
+    pub modes: Option<Vec<RexModesResponseModesItem>>,
+
+    #[serde(rename = "screen")]
+    #[serde(deserialize_with = "crate::required")]
+    pub screen: String,
+}
+
+impl RexModesResponse {
+    pub fn new(
+        modes: impl Into<Option<Vec<RexModesResponseModesItem>>>,
+        screen: impl Into<String>,
+    ) -> Self {
+        Self {
+            modes: modes.into(),
+            screen: screen.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexModesResponseModesItem {
+    #[serde(rename = "ansi")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub ansi: crate::Field<bool>,
+
+    #[serde(rename = "default")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub default: crate::Field<bool>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "number")]
+    #[serde(deserialize_with = "crate::required")]
+    pub number: u64,
+
+    #[serde(rename = "set")]
+    #[serde(deserialize_with = "crate::required")]
+    pub set: bool,
+}
+
+impl RexModesResponseModesItem {
+    pub fn new(name: impl Into<String>, number: u64, set: bool) -> Self {
+        Self {
+            ansi: crate::Field::Missing,
+            default: crate::Field::Missing,
+            name: name.into(),
+            number,
+            set,
+        }
+    }
+
+    #[must_use]
+    pub fn with_ansi(mut self, value: bool) -> Self {
+        self.ansi = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_ansi(mut self) -> Self {
+        self.ansi = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_default(mut self, value: bool) -> Self {
+        self.default = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_default(mut self) -> Self {
+        self.default = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexOnboardingOptions {
+    #[serde(rename = "step")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub step: crate::Field<String>,
+}
+
+impl RexOnboardingOptions {
+    pub fn new() -> Self {
+        Self {
+            step: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_step(mut self, value: impl Into<String>) -> Self {
+        self.step = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_step(mut self) -> Self {
+        self.step = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexOnboardingOptions {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsChangedPayload {
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "ports")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ports: Vec<RexPortsChangedPayloadPortsItem>,
+
+    #[serde(rename = "processes")]
+    #[serde(deserialize_with = "crate::required")]
+    pub processes: Vec<RexPortsChangedPayloadProcessesItem>,
+
+    #[serde(rename = "status")]
+    #[serde(deserialize_with = "crate::required")]
+    pub status: String,
+
+    #[serde(rename = "truncated")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub truncated: crate::Field<bool>,
+}
+
+impl RexPortsChangedPayload {
+    pub fn new(
+        ports: Vec<RexPortsChangedPayloadPortsItem>,
+        processes: Vec<RexPortsChangedPayloadProcessesItem>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: crate::Field::Missing,
+            ports,
+            processes,
+            status: status.into(),
+            truncated: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_truncated(mut self, value: bool) -> Self {
+        self.truncated = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_truncated(mut self) -> Self {
+        self.truncated = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsChangedPayloadPortsItem {
+    #[serde(rename = "address")]
+    #[serde(deserialize_with = "crate::required")]
+    pub address: String,
+
+    #[serde(rename = "first_seen_at")]
+    #[serde(deserialize_with = "crate::required")]
+    pub first_seen_at: String,
+
+    #[serde(rename = "pid")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub pid: crate::Field<crate::Pid>,
+
+    #[serde(rename = "port")]
+    #[serde(deserialize_with = "crate::required")]
+    pub port: u64,
+
+    #[serde(rename = "protocol")]
+    #[serde(deserialize_with = "crate::required")]
+    pub protocol: String,
+}
+
+impl RexPortsChangedPayloadPortsItem {
+    pub fn new(
+        address: impl Into<String>,
+        first_seen_at: impl Into<String>,
+        port: u64,
+        protocol: impl Into<String>,
+    ) -> Self {
+        Self {
+            address: address.into(),
+            first_seen_at: first_seen_at.into(),
+            pid: crate::Field::Missing,
+            port,
+            protocol: protocol.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_pid(mut self, value: impl Into<crate::Pid>) -> Self {
+        self.pid = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_pid(mut self) -> Self {
+        self.pid = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsChangedPayloadProcessesItem {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexPortsChangedPayloadProcessesItem {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexPortsRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexPortsRequest {
+    pub fn new(
+        args: RexPortsRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsRequestArgs {}
+
+impl RexPortsRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexPortsRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsResponse {
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "ports")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ports: Vec<RexPortsResponsePortsItem>,
+
+    #[serde(rename = "processes")]
+    #[serde(deserialize_with = "crate::required")]
+    pub processes: Vec<RexPortsResponseProcessesItem>,
+
+    #[serde(rename = "status")]
+    #[serde(deserialize_with = "crate::required")]
+    pub status: String,
+
+    #[serde(rename = "truncated")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub truncated: crate::Field<bool>,
+}
+
+impl RexPortsResponse {
+    pub fn new(
+        ports: Vec<RexPortsResponsePortsItem>,
+        processes: Vec<RexPortsResponseProcessesItem>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: crate::Field::Missing,
+            ports,
+            processes,
+            status: status.into(),
+            truncated: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_truncated(mut self, value: bool) -> Self {
+        self.truncated = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_truncated(mut self) -> Self {
+        self.truncated = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsResponsePortsItem {
+    #[serde(rename = "address")]
+    #[serde(deserialize_with = "crate::required")]
+    pub address: String,
+
+    #[serde(rename = "first_seen_at")]
+    #[serde(deserialize_with = "crate::required")]
+    pub first_seen_at: String,
+
+    #[serde(rename = "pid")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub pid: crate::Field<crate::Pid>,
+
+    #[serde(rename = "port")]
+    #[serde(deserialize_with = "crate::required")]
+    pub port: u64,
+
+    #[serde(rename = "protocol")]
+    #[serde(deserialize_with = "crate::required")]
+    pub protocol: String,
+}
+
+impl RexPortsResponsePortsItem {
+    pub fn new(
+        address: impl Into<String>,
+        first_seen_at: impl Into<String>,
+        port: u64,
+        protocol: impl Into<String>,
+    ) -> Self {
+        Self {
+            address: address.into(),
+            first_seen_at: first_seen_at.into(),
+            pid: crate::Field::Missing,
+            port,
+            protocol: protocol.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_pid(mut self, value: impl Into<crate::Pid>) -> Self {
+        self.pid = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_pid(mut self) -> Self {
+        self.pid = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPortsResponseProcessesItem {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexPortsResponseProcessesItem {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessChangedPayload {
+    #[serde(rename = "ancestors")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub ancestors: crate::Field<Option<Vec<RexProcessChangedPayloadAncestorsItem>>>,
+
+    #[serde(rename = "foreground")]
+    #[serde(deserialize_with = "crate::required")]
+    pub foreground: Option<RexProcessChangedPayloadForeground>,
+
+    #[serde(rename = "generation")]
+    #[serde(deserialize_with = "crate::required")]
+    pub generation: u64,
+}
+
+impl RexProcessChangedPayload {
+    pub fn new(
+        foreground: impl Into<Option<RexProcessChangedPayloadForeground>>,
+        generation: u64,
+    ) -> Self {
+        Self {
+            ancestors: crate::Field::Missing,
+            foreground: foreground.into(),
+            generation,
+        }
+    }
+
+    #[must_use]
+    pub fn with_ancestors(
+        mut self,
+        value: impl Into<Option<Vec<RexProcessChangedPayloadAncestorsItem>>>,
+    ) -> Self {
+        self.ancestors = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_ancestors(mut self) -> Self {
+        self.ancestors = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessChangedPayloadAncestorsItem {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexProcessChangedPayloadAncestorsItem {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessChangedPayloadForeground {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexProcessChangedPayloadForeground {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexProcessRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexProcessRequest {
+    pub fn new(
+        args: RexProcessRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessRequestArgs {}
+
+impl RexProcessRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexProcessRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessResponse {
+    #[serde(rename = "ancestors")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub ancestors: crate::Field<Option<Vec<RexProcessResponseAncestorsItem>>>,
+
+    #[serde(rename = "child")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub child: crate::Field<Option<RexProcessResponseChild>>,
+
+    #[serde(rename = "foreground")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub foreground: crate::Field<Option<RexProcessResponseForeground>>,
+
+    #[serde(rename = "home")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub home: crate::Field<String>,
+
+    #[serde(rename = "last_exit")]
+    #[serde(deserialize_with = "crate::required")]
+    pub last_exit: Option<RexProcessResponseLastExit>,
+}
+
+impl RexProcessResponse {
+    pub fn new(last_exit: impl Into<Option<RexProcessResponseLastExit>>) -> Self {
+        Self {
+            ancestors: crate::Field::Missing,
+            child: crate::Field::Missing,
+            foreground: crate::Field::Missing,
+            home: crate::Field::Missing,
+            last_exit: last_exit.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_ancestors(
+        mut self,
+        value: impl Into<Option<Vec<RexProcessResponseAncestorsItem>>>,
+    ) -> Self {
+        self.ancestors = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_ancestors(mut self) -> Self {
+        self.ancestors = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_child(mut self, value: impl Into<Option<RexProcessResponseChild>>) -> Self {
+        self.child = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_child(mut self) -> Self {
+        self.child = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_foreground(
+        mut self,
+        value: impl Into<Option<RexProcessResponseForeground>>,
+    ) -> Self {
+        self.foreground = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_foreground(mut self) -> Self {
+        self.foreground = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_home(mut self, value: impl Into<String>) -> Self {
+        self.home = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_home(mut self) -> Self {
+        self.home = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessResponseAncestorsItem {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexProcessResponseAncestorsItem {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessResponseChild {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexProcessResponseChild {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessResponseForeground {
+    #[serde(rename = "argv0")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub argv0: crate::Field<String>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "invoked_path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub invoked_path: crate::Field<String>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<String>,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+
+    #[serde(rename = "script")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub script: crate::Field<String>,
+
+    #[serde(rename = "user")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user: crate::Field<String>,
+
+    #[serde(rename = "user_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub user_id: crate::Uid,
+}
+
+impl RexProcessResponseForeground {
+    pub fn new(
+        name: impl Into<String>,
+        pid: impl Into<crate::Pid>,
+        user_id: impl Into<crate::Uid>,
+    ) -> Self {
+        Self {
+            argv0: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            invoked_path: crate::Field::Missing,
+            name: name.into(),
+            path: crate::Field::Missing,
+            pid: pid.into(),
+            script: crate::Field::Missing,
+            user: crate::Field::Missing,
+            user_id: user_id.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_argv0(mut self, value: impl Into<String>) -> Self {
+        self.argv0 = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_argv0(mut self) -> Self {
+        self.argv0 = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_invoked_path(mut self, value: impl Into<String>) -> Self {
+        self.invoked_path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_invoked_path(mut self) -> Self {
+        self.invoked_path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<String>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_script(mut self) -> Self {
+        self.script = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user(mut self, value: impl Into<String>) -> Self {
+        self.user = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user(mut self) -> Self {
+        self.user = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProcessResponseLastExit {
+    #[serde(rename = "error")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub error: crate::Field<String>,
+
+    #[serde(rename = "exit_code")]
+    #[serde(deserialize_with = "crate::required")]
+    pub exit_code: crate::Integer,
+}
+
+impl RexProcessResponseLastExit {
+    pub fn new(exit_code: impl Into<crate::Integer>) -> Self {
+        Self {
+            error: crate::Field::Missing,
+            exit_code: exit_code.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_error(mut self, value: impl Into<String>) -> Self {
+        self.error = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_error(mut self) -> Self {
+        self.error = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusChangedPayload {
+    #[serde(rename = "id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub id: String,
+
+    #[serde(rename = "reason")]
+    #[serde(deserialize_with = "crate::required")]
+    pub reason: String,
+
+    #[serde(rename = "record")]
+    #[serde(deserialize_with = "crate::required")]
+    pub record: RexProgramStatusChangedPayloadRecord,
+}
+
+impl RexProgramStatusChangedPayload {
+    pub fn new(
+        id: impl Into<String>,
+        reason: impl Into<String>,
+        record: RexProgramStatusChangedPayloadRecord,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            reason: reason.into(),
+            record,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusChangedPayloadRecord {
+    #[serde(rename = "app")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub app: crate::Field<String>,
+
+    #[serde(rename = "effective_app")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub effective_app: crate::Field<String>,
+
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<String>,
+
+    #[serde(rename = "kind")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub kind: crate::Field<crate::BlockedKind>,
+
+    #[serde(rename = "msg")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub msg: crate::Field<String>,
+
+    #[serde(rename = "owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub owner: crate::Field<Option<RexProgramStatusChangedPayloadRecordOwner>>,
+
+    #[serde(rename = "progress")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub progress: crate::Field<Option<u64>>,
+
+    #[serde(rename = "state")]
+    #[serde(deserialize_with = "crate::required")]
+    pub state: String,
+
+    #[serde(rename = "title")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub title: crate::Field<String>,
+
+    #[serde(rename = "updated_at")]
+    #[serde(deserialize_with = "crate::required")]
+    pub updated_at: String,
+}
+
+impl RexProgramStatusChangedPayloadRecord {
+    pub fn new(state: impl Into<String>, updated_at: impl Into<String>) -> Self {
+        Self {
+            app: crate::Field::Missing,
+            effective_app: crate::Field::Missing,
+            id: crate::Field::Missing,
+            kind: crate::Field::Missing,
+            msg: crate::Field::Missing,
+            owner: crate::Field::Missing,
+            progress: crate::Field::Missing,
+            state: state.into(),
+            title: crate::Field::Missing,
+            updated_at: updated_at.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_app(mut self, value: impl Into<String>) -> Self {
+        self.app = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_app(mut self) -> Self {
+        self.app = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_effective_app(mut self, value: impl Into<String>) -> Self {
+        self.effective_app = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_effective_app(mut self) -> Self {
+        self.effective_app = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: impl Into<String>) -> Self {
+        self.id = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_kind(mut self, value: crate::BlockedKind) -> Self {
+        self.kind = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_kind(mut self) -> Self {
+        self.kind = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_msg(mut self, value: impl Into<String>) -> Self {
+        self.msg = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_msg(mut self) -> Self {
+        self.msg = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_owner(
+        mut self,
+        value: impl Into<Option<RexProgramStatusChangedPayloadRecordOwner>>,
+    ) -> Self {
+        self.owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_owner(mut self) -> Self {
+        self.owner = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_progress(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.progress = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_progress(mut self) -> Self {
+        self.progress = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_title(mut self, value: impl Into<String>) -> Self {
+        self.title = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_title(mut self) -> Self {
+        self.title = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusChangedPayloadRecordOwner {
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+}
+
+impl RexProgramStatusChangedPayloadRecordOwner {
+    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
+        Self {
+            name: name.into(),
+            pid: pid.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusRemovedPayload {
+    #[serde(rename = "ids")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ids: Vec<String>,
+
+    #[serde(rename = "reason")]
+    #[serde(deserialize_with = "crate::required")]
+    pub reason: String,
+}
+
+impl RexProgramStatusRemovedPayload {
+    pub fn new(ids: Vec<String>, reason: impl Into<String>) -> Self {
+        Self {
+            ids,
+            reason: reason.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexProgramStatusRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexProgramStatusRequest {
+    pub fn new(
+        args: RexProgramStatusRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusRequestArgs {}
+
+impl RexProgramStatusRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexProgramStatusRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusResponse {
+    #[serde(rename = "records")]
+    #[serde(deserialize_with = "crate::required")]
+    pub records: Vec<RexProgramStatusResponseRecordsItem>,
+}
+
+impl RexProgramStatusResponse {
+    pub fn new(records: Vec<RexProgramStatusResponseRecordsItem>) -> Self {
+        Self { records }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusResponseRecordsItem {
+    #[serde(rename = "app")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub app: crate::Field<String>,
+
+    #[serde(rename = "effective_app")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub effective_app: crate::Field<String>,
+
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<String>,
+
+    #[serde(rename = "kind")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub kind: crate::Field<crate::BlockedKind>,
+
+    #[serde(rename = "msg")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub msg: crate::Field<String>,
+
+    #[serde(rename = "owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub owner: crate::Field<Option<RexProgramStatusResponseRecordsItemOwner>>,
+
+    #[serde(rename = "progress")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub progress: crate::Field<Option<u64>>,
+
+    #[serde(rename = "state")]
+    #[serde(deserialize_with = "crate::required")]
+    pub state: String,
+
+    #[serde(rename = "title")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub title: crate::Field<String>,
+
+    #[serde(rename = "updated_at")]
+    #[serde(deserialize_with = "crate::required")]
+    pub updated_at: String,
+}
+
+impl RexProgramStatusResponseRecordsItem {
+    pub fn new(state: impl Into<String>, updated_at: impl Into<String>) -> Self {
+        Self {
+            app: crate::Field::Missing,
+            effective_app: crate::Field::Missing,
+            id: crate::Field::Missing,
+            kind: crate::Field::Missing,
+            msg: crate::Field::Missing,
+            owner: crate::Field::Missing,
+            progress: crate::Field::Missing,
+            state: state.into(),
+            title: crate::Field::Missing,
+            updated_at: updated_at.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_app(mut self, value: impl Into<String>) -> Self {
+        self.app = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_app(mut self) -> Self {
+        self.app = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_effective_app(mut self, value: impl Into<String>) -> Self {
+        self.effective_app = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_effective_app(mut self) -> Self {
+        self.effective_app = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: impl Into<String>) -> Self {
+        self.id = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_kind(mut self, value: crate::BlockedKind) -> Self {
+        self.kind = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_kind(mut self) -> Self {
+        self.kind = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_msg(mut self, value: impl Into<String>) -> Self {
+        self.msg = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_msg(mut self) -> Self {
+        self.msg = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_owner(
+        mut self,
+        value: impl Into<Option<RexProgramStatusResponseRecordsItemOwner>>,
+    ) -> Self {
+        self.owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_owner(mut self) -> Self {
+        self.owner = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_progress(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.progress = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_progress(mut self) -> Self {
+        self.progress = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_title(mut self, value: impl Into<String>) -> Self {
+        self.title = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_title(mut self) -> Self {
+        self.title = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgramStatusResponseRecordsItemOwner {
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+}
+
+impl RexProgramStatusResponseRecordsItemOwner {
+    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
+        Self {
+            name: name.into(),
+            pid: pid.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexProgressReportPayload {
+    #[serde(rename = "progress")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub progress: crate::Field<Option<u64>>,
+
+    #[serde(rename = "state")]
+    #[serde(deserialize_with = "crate::required")]
+    pub state: String,
+}
+
+impl RexProgressReportPayload {
+    pub fn new(state: impl Into<String>) -> Self {
+        Self {
+            progress: crate::Field::Missing,
+            state: state.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_progress(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.progress = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_progress(mut self) -> Self {
+        self.progress = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPwdChangedPayload {
+    #[serde(rename = "owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub owner: crate::Field<Option<RexPwdChangedPayloadOwner>>,
+
+    #[serde(rename = "pwd")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pwd: String,
+}
+
+impl RexPwdChangedPayload {
+    pub fn new(pwd: impl Into<String>) -> Self {
+        Self {
+            owner: crate::Field::Missing,
+            pwd: pwd.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_owner(mut self, value: impl Into<Option<RexPwdChangedPayloadOwner>>) -> Self {
+        self.owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_owner(mut self) -> Self {
+        self.owner = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPwdChangedPayloadOwner {
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+}
+
+impl RexPwdChangedPayloadOwner {
+    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
+        Self {
+            name: name.into(),
+            pid: pid.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPwdRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexPwdRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexPwdRequest {
+    pub fn new(
+        args: RexPwdRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPwdRequestArgs {}
+
+impl RexPwdRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexPwdRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPwdResponse {
+    #[serde(rename = "owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub owner: crate::Field<Option<RexPwdResponseOwner>>,
+
+    #[serde(rename = "pwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub pwd: crate::Field<String>,
+}
+
+impl RexPwdResponse {
+    pub fn new() -> Self {
+        Self {
+            owner: crate::Field::Missing,
+            pwd: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_owner(mut self, value: impl Into<Option<RexPwdResponseOwner>>) -> Self {
+        self.owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_owner(mut self) -> Self {
+        self.owner = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_pwd(mut self, value: impl Into<String>) -> Self {
+        self.pwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_pwd(mut self) -> Self {
+        self.pwd = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexPwdResponse {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexPwdResponseOwner {
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+}
+
+impl RexPwdResponseOwner {
+    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
+        Self {
+            name: name.into(),
+            pid: pid.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexResetRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexResetRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexResetRequest {
+    pub fn new(
+        args: RexResetRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexResetRequestArgs {}
+
+impl RexResetRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexResetRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexResetResponse {}
+
+impl RexResetResponse {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexResetResponse {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexResizeRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexResizeRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexResizeRequest {
+    pub fn new(
+        args: RexResizeRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexResizeRequestArgs {
+    #[serde(rename = "cell_height_px")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cell_height_px: crate::Field<Option<u64>>,
+
+    #[serde(rename = "cell_width_px")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cell_width_px: crate::Field<Option<u64>>,
+
+    #[serde(rename = "columns")]
+    #[serde(deserialize_with = "crate::required")]
+    pub columns: u64,
+
+    #[serde(rename = "rows")]
+    #[serde(deserialize_with = "crate::required")]
+    pub rows: u64,
+}
+
+impl RexResizeRequestArgs {
+    pub fn new(columns: u64, rows: u64) -> Self {
+        Self {
+            cell_height_px: crate::Field::Missing,
+            cell_width_px: crate::Field::Missing,
+            columns,
+            rows,
+        }
+    }
+
+    #[must_use]
+    pub fn with_cell_height_px(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.cell_height_px = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cell_height_px(mut self) -> Self {
+        self.cell_height_px = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cell_width_px(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.cell_width_px = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cell_width_px(mut self) -> Self {
+        self.cell_width_px = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexResizeResponse {}
+
+impl RexResizeResponse {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexResizeResponse {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSelectionCopiedPayload {
+    #[serde(rename = "bytes")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub bytes: crate::Field<crate::Integer>,
+
+    #[serde(rename = "id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub id: crate::Field<u64>,
+
+    #[serde(rename = "text")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub text: crate::Field<String>,
+}
+
+impl RexSelectionCopiedPayload {
+    pub fn new() -> Self {
+        Self {
+            bytes: crate::Field::Missing,
+            id: crate::Field::Missing,
+            text: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_bytes(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.bytes = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_bytes(mut self) -> Self {
+        self.bytes = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_id(mut self, value: u64) -> Self {
+        self.id = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_id(mut self) -> Self {
+        self.id = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_text(mut self, value: impl Into<String>) -> Self {
+        self.text = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_text(mut self) -> Self {
+        self.text = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexSelectionCopiedPayload {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSetStepRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexSetStepRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexSetStepRequest {
+    pub fn new(
+        args: RexSetStepRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSetStepRequestArgs {
+    #[serde(rename = "step")]
+    #[serde(deserialize_with = "crate::required")]
+    pub step: String,
+}
+
+impl RexSetStepRequestArgs {
+    pub fn new(step: impl Into<String>) -> Self {
+        Self { step: step.into() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSetStepResponse {
+    #[serde(rename = "generation")]
+    #[serde(deserialize_with = "crate::required")]
+    pub generation: u64,
+
+    #[serde(rename = "step")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub step: crate::Field<String>,
+}
+
+impl RexSetStepResponse {
+    pub fn new(generation: u64) -> Self {
+        Self {
+            generation,
+            step: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_step(mut self, value: impl Into<String>) -> Self {
+        self.step = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_step(mut self) -> Self {
+        self.step = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSetThemeRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexSetThemeRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexSetThemeRequest {
+    pub fn new(
+        args: RexSetThemeRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSetThemeRequestArgs {
+    #[serde(rename = "background")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub background: crate::Field<String>,
+
+    #[serde(rename = "cursor")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cursor: crate::Field<String>,
+
+    #[serde(rename = "foreground")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub foreground: crate::Field<String>,
+
+    #[serde(rename = "palette")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub palette: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "scheme")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub scheme: crate::Field<String>,
+}
+
+impl RexSetThemeRequestArgs {
+    pub fn new() -> Self {
+        Self {
+            background: crate::Field::Missing,
+            cursor: crate::Field::Missing,
+            foreground: crate::Field::Missing,
+            palette: crate::Field::Missing,
+            scheme: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_background(mut self, value: impl Into<String>) -> Self {
+        self.background = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_background(mut self) -> Self {
+        self.background = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cursor(mut self, value: impl Into<String>) -> Self {
+        self.cursor = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cursor(mut self) -> Self {
+        self.cursor = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_foreground(mut self, value: impl Into<String>) -> Self {
+        self.foreground = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_foreground(mut self) -> Self {
+        self.foreground = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_palette(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.palette = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_palette(mut self) -> Self {
+        self.palette = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_scheme(mut self, value: impl Into<String>) -> Self {
+        self.scheme = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_scheme(mut self) -> Self {
+        self.scheme = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexSetThemeRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSetThemeResponse {}
+
+impl RexSetThemeResponse {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexSetThemeResponse {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexShellOptions {
+    #[serde(rename = "args")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub args: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "command")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub command: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "cwd")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cwd: crate::Field<String>,
+
+    #[serde(rename = "exit")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub exit: crate::Field<Option<RexShellOptionsExit>>,
+
+    #[serde(rename = "initial_input")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub initial_input: crate::Field<String>,
+
+    #[serde(rename = "interactive")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub interactive: crate::Field<bool>,
+
+    #[serde(rename = "login")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub login: crate::Field<Option<bool>>,
+
+    #[serde(rename = "path_prepend")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path_prepend: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "shell")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub shell: crate::Field<String>,
+
+    #[serde(rename = "size")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub size: crate::Field<Option<RexShellOptionsSize>>,
+
+    #[serde(rename = "theme")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub theme: crate::Field<RexShellOptionsTheme>,
+}
+
+impl RexShellOptions {
+    pub fn new() -> Self {
+        Self {
+            args: crate::Field::Missing,
+            command: crate::Field::Missing,
+            cwd: crate::Field::Missing,
+            exit: crate::Field::Missing,
+            initial_input: crate::Field::Missing,
+            interactive: crate::Field::Missing,
+            login: crate::Field::Missing,
+            path_prepend: crate::Field::Missing,
+            shell: crate::Field::Missing,
+            size: crate::Field::Missing,
+            theme: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_args(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.args = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_args(mut self) -> Self {
+        self.args = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_command(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.command = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_command(mut self) -> Self {
+        self.command = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cwd(mut self, value: impl Into<String>) -> Self {
+        self.cwd = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cwd(mut self) -> Self {
+        self.cwd = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_exit(mut self, value: impl Into<Option<RexShellOptionsExit>>) -> Self {
+        self.exit = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_exit(mut self) -> Self {
+        self.exit = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_initial_input(mut self, value: impl Into<String>) -> Self {
+        self.initial_input = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_initial_input(mut self) -> Self {
+        self.initial_input = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_interactive(mut self, value: bool) -> Self {
+        self.interactive = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_interactive(mut self) -> Self {
+        self.interactive = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_login(mut self, value: impl Into<Option<bool>>) -> Self {
+        self.login = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_login(mut self) -> Self {
+        self.login = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path_prepend(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.path_prepend = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path_prepend(mut self) -> Self {
+        self.path_prepend = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_shell(mut self, value: impl Into<String>) -> Self {
+        self.shell = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_shell(mut self) -> Self {
+        self.shell = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_size(mut self, value: impl Into<Option<RexShellOptionsSize>>) -> Self {
+        self.size = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_size(mut self) -> Self {
+        self.size = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_theme(mut self, value: RexShellOptionsTheme) -> Self {
+        self.theme = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_theme(mut self) -> Self {
+        self.theme = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexShellOptions {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexShellOptionsExit {
+    #[serde(rename = "on_completion")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub on_completion: crate::Field<Option<bool>>,
+
+    #[serde(rename = "quick_exit_threshold_ms")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub quick_exit_threshold_ms: crate::Field<Option<u64>>,
+}
+
+impl RexShellOptionsExit {
+    pub fn new() -> Self {
+        Self {
+            on_completion: crate::Field::Missing,
+            quick_exit_threshold_ms: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_on_completion(mut self, value: impl Into<Option<bool>>) -> Self {
+        self.on_completion = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_on_completion(mut self) -> Self {
+        self.on_completion = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_quick_exit_threshold_ms(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.quick_exit_threshold_ms = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_quick_exit_threshold_ms(mut self) -> Self {
+        self.quick_exit_threshold_ms = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexShellOptionsExit {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexShellOptionsSize {
+    #[serde(rename = "cell_height_px")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cell_height_px: crate::Field<Option<u64>>,
+
+    #[serde(rename = "cell_width_px")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cell_width_px: crate::Field<Option<u64>>,
+
+    #[serde(rename = "columns")]
+    #[serde(deserialize_with = "crate::required")]
+    pub columns: u64,
+
+    #[serde(rename = "rows")]
+    #[serde(deserialize_with = "crate::required")]
+    pub rows: u64,
+}
+
+impl RexShellOptionsSize {
+    pub fn new(columns: u64, rows: u64) -> Self {
+        Self {
+            cell_height_px: crate::Field::Missing,
+            cell_width_px: crate::Field::Missing,
+            columns,
+            rows,
+        }
+    }
+
+    #[must_use]
+    pub fn with_cell_height_px(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.cell_height_px = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cell_height_px(mut self) -> Self {
+        self.cell_height_px = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cell_width_px(mut self, value: impl Into<Option<u64>>) -> Self {
+        self.cell_width_px = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cell_width_px(mut self) -> Self {
+        self.cell_width_px = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexShellOptionsTheme {
+    #[serde(rename = "background")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub background: crate::Field<String>,
+
+    #[serde(rename = "cursor")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub cursor: crate::Field<String>,
+
+    #[serde(rename = "foreground")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub foreground: crate::Field<String>,
+
+    #[serde(rename = "palette")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub palette: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "scheme")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub scheme: crate::Field<String>,
+}
+
+impl RexShellOptionsTheme {
+    pub fn new() -> Self {
+        Self {
+            background: crate::Field::Missing,
+            cursor: crate::Field::Missing,
+            foreground: crate::Field::Missing,
+            palette: crate::Field::Missing,
+            scheme: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_background(mut self, value: impl Into<String>) -> Self {
+        self.background = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_background(mut self) -> Self {
+        self.background = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_cursor(mut self, value: impl Into<String>) -> Self {
+        self.cursor = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_cursor(mut self) -> Self {
+        self.cursor = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_foreground(mut self, value: impl Into<String>) -> Self {
+        self.foreground = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_foreground(mut self) -> Self {
+        self.foreground = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_palette(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.palette = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_palette(mut self) -> Self {
+        self.palette = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_scheme(mut self, value: impl Into<String>) -> Self {
+        self.scheme = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_scheme(mut self) -> Self {
+        self.scheme = crate::Field::Missing;
+        self
+    }
+}
+
+impl Default for RexShellOptionsTheme {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeChangedPayload {
+    #[serde(rename = "cell_height_px")]
+    #[serde(deserialize_with = "crate::required")]
+    pub cell_height_px: u64,
+
+    #[serde(rename = "cell_width_px")]
+    #[serde(deserialize_with = "crate::required")]
+    pub cell_width_px: u64,
+
+    #[serde(rename = "columns")]
+    #[serde(deserialize_with = "crate::required")]
+    pub columns: u64,
+
+    #[serde(rename = "owner")]
+    #[serde(deserialize_with = "crate::required")]
+    pub owner: RexSizeChangedPayloadOwner,
+
+    #[serde(rename = "principal")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub principal: crate::Field<RexSizeChangedPayloadPrincipal>,
+
+    #[serde(rename = "rows")]
+    #[serde(deserialize_with = "crate::required")]
+    pub rows: u64,
+}
+
+impl RexSizeChangedPayload {
+    pub fn new(
+        cell_height_px: u64,
+        cell_width_px: u64,
+        columns: u64,
+        owner: RexSizeChangedPayloadOwner,
+        rows: u64,
+    ) -> Self {
+        Self {
+            cell_height_px,
+            cell_width_px,
+            columns,
+            owner,
+            principal: crate::Field::Missing,
+            rows,
+        }
+    }
+
+    #[must_use]
+    pub fn with_principal(mut self, value: RexSizeChangedPayloadPrincipal) -> Self {
+        self.principal = crate::Field::Present(value);
+        self
+    }
+
+    #[must_use]
+    pub fn without_principal(mut self) -> Self {
+        self.principal = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeChangedPayloadOwner {}
+
+impl RexSizeChangedPayloadOwner {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexSizeChangedPayloadOwner {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeChangedPayloadPrincipal {
+    #[serde(rename = "display")]
+    #[serde(deserialize_with = "crate::required")]
+    pub display: String,
+
+    #[serde(rename = "gid")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub gid: crate::Field<Option<crate::Gid>>,
+
+    #[serde(rename = "kind")]
+    #[serde(deserialize_with = "crate::required")]
+    pub kind: crate::PrincipalKind,
+
+    #[serde(rename = "login_name")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub login_name: crate::Field<String>,
+
+    #[serde(rename = "node")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub node: crate::Field<String>,
+
+    #[serde(rename = "path")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub path: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "pid")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub pid: crate::Field<Option<crate::Pid>>,
+
+    #[serde(rename = "remote_addr")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub remote_addr: crate::Field<String>,
+
+    #[serde(rename = "sid")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub sid: crate::Field<String>,
+
+    #[serde(rename = "tags")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub tags: crate::Field<Option<Vec<String>>>,
+
+    #[serde(rename = "transport")]
+    #[serde(deserialize_with = "crate::required")]
+    pub transport: String,
+
+    #[serde(rename = "uid")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub uid: crate::Field<Option<crate::Uid>>,
+
+    #[serde(rename = "user_id")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub user_id: crate::Field<String>,
+}
+
+impl RexSizeChangedPayloadPrincipal {
+    pub fn new(
+        display: impl Into<String>,
+        kind: crate::PrincipalKind,
+        transport: impl Into<String>,
+    ) -> Self {
+        Self {
+            display: display.into(),
+            gid: crate::Field::Missing,
+            kind,
+            login_name: crate::Field::Missing,
+            node: crate::Field::Missing,
+            path: crate::Field::Missing,
+            pid: crate::Field::Missing,
+            remote_addr: crate::Field::Missing,
+            sid: crate::Field::Missing,
+            tags: crate::Field::Missing,
+            transport: transport.into(),
+            uid: crate::Field::Missing,
+            user_id: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_gid(mut self, value: impl Into<Option<crate::Gid>>) -> Self {
+        self.gid = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_gid(mut self) -> Self {
+        self.gid = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_login_name(mut self, value: impl Into<String>) -> Self {
+        self.login_name = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_login_name(mut self) -> Self {
+        self.login_name = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_node(mut self, value: impl Into<String>) -> Self {
+        self.node = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_node(mut self) -> Self {
+        self.node = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_path(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.path = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_path(mut self) -> Self {
+        self.path = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_pid(mut self, value: impl Into<Option<crate::Pid>>) -> Self {
+        self.pid = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_pid(mut self) -> Self {
+        self.pid = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_remote_addr(mut self, value: impl Into<String>) -> Self {
+        self.remote_addr = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_remote_addr(mut self) -> Self {
+        self.remote_addr = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_sid(mut self, value: impl Into<String>) -> Self {
+        self.sid = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_sid(mut self) -> Self {
+        self.sid = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_tags(mut self, value: impl Into<Option<Vec<String>>>) -> Self {
+        self.tags = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_tags(mut self) -> Self {
+        self.tags = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_uid(mut self, value: impl Into<Option<crate::Uid>>) -> Self {
+        self.uid = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_uid(mut self) -> Self {
+        self.uid = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_user_id(mut self, value: impl Into<String>) -> Self {
+        self.user_id = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_user_id(mut self) -> Self {
+        self.user_id = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexSizeRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexSizeRequest {
+    pub fn new(
+        args: RexSizeRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeRequestArgs {}
+
+impl RexSizeRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexSizeRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeResponse {
+    #[serde(rename = "cell_height_px")]
+    #[serde(deserialize_with = "crate::required")]
+    pub cell_height_px: u64,
+
+    #[serde(rename = "cell_width_px")]
+    #[serde(deserialize_with = "crate::required")]
+    pub cell_width_px: u64,
+
+    #[serde(rename = "columns")]
+    #[serde(deserialize_with = "crate::required")]
+    pub columns: u64,
+
+    #[serde(rename = "desired")]
+    #[serde(deserialize_with = "crate::required")]
+    pub desired: Vec<RexSizeResponseDesiredItem>,
+
+    #[serde(rename = "owner")]
+    #[serde(deserialize_with = "crate::required")]
+    pub owner: Option<String>,
+
+    #[serde(rename = "rows")]
+    #[serde(deserialize_with = "crate::required")]
+    pub rows: u64,
+}
+
+impl RexSizeResponse {
+    pub fn new(
+        cell_height_px: u64,
+        cell_width_px: u64,
+        columns: u64,
+        desired: Vec<RexSizeResponseDesiredItem>,
+        owner: impl Into<Option<String>>,
+        rows: u64,
+    ) -> Self {
+        Self {
+            cell_height_px,
+            cell_width_px,
+            columns,
+            desired,
+            owner: owner.into(),
+            rows,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexSizeResponseDesiredItem {
+    #[serde(rename = "client_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub client_id: Option<crate::ClientId>,
+
+    #[serde(rename = "columns")]
+    #[serde(deserialize_with = "crate::required")]
+    pub columns: u64,
+
+    #[serde(rename = "rows")]
+    #[serde(deserialize_with = "crate::required")]
+    pub rows: u64,
+
+    #[serde(rename = "updated_at")]
+    #[serde(deserialize_with = "crate::required")]
+    pub updated_at: String,
+}
+
+impl RexSizeResponseDesiredItem {
+    pub fn new(
+        client_id: impl Into<Option<crate::ClientId>>,
+        columns: u64,
+        rows: u64,
+        updated_at: impl Into<String>,
+    ) -> Self {
+        Self {
+            client_id: client_id.into(),
+            columns,
+            rows,
+            updated_at: updated_at.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexStateRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexStateRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexStateRequest {
+    pub fn new(
+        args: RexStateRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexStateRequestArgs {}
+
+impl RexStateRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexStateRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexStateResponse {
+    #[serde(rename = "generation")]
+    #[serde(deserialize_with = "crate::required")]
+    pub generation: u64,
+
+    #[serde(rename = "step")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub step: crate::Field<String>,
+}
+
+impl RexStateResponse {
+    pub fn new(generation: u64) -> Self {
+        Self {
+            generation,
+            step: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_step(mut self, value: impl Into<String>) -> Self {
+        self.step = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_step(mut self) -> Self {
+        self.step = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexStepChangedPayload {
+    #[serde(rename = "generation")]
+    #[serde(deserialize_with = "crate::required")]
+    pub generation: u64,
+
+    #[serde(rename = "step")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub step: crate::Field<String>,
+}
+
+impl RexStepChangedPayload {
+    pub fn new(generation: u64) -> Self {
+        Self {
+            generation,
+            step: crate::Field::Missing,
+        }
+    }
+
+    #[must_use]
+    pub fn with_step(mut self, value: impl Into<String>) -> Self {
+        self.step = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_step(mut self) -> Self {
+        self.step = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexTitleChangedPayload {
+    #[serde(rename = "owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub owner: crate::Field<Option<RexTitleChangedPayloadOwner>>,
+
+    #[serde(rename = "title")]
+    #[serde(deserialize_with = "crate::required")]
+    pub title: String,
+}
+
+impl RexTitleChangedPayload {
+    pub fn new(title: impl Into<String>) -> Self {
+        Self {
+            owner: crate::Field::Missing,
+            title: title.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_owner(mut self, value: impl Into<Option<RexTitleChangedPayloadOwner>>) -> Self {
+        self.owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_owner(mut self) -> Self {
+        self.owner = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexTitleChangedPayloadOwner {
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+}
+
+impl RexTitleChangedPayloadOwner {
+    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
+        Self {
+            name: name.into(),
+            pid: pid.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexTitleRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexTitleRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexTitleRequest {
+    pub fn new(
+        args: RexTitleRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexTitleRequestArgs {}
+
+impl RexTitleRequestArgs {
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+impl Default for RexTitleRequestArgs {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexTitleResponse {
+    #[serde(rename = "owner")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub owner: crate::Field<Option<RexTitleResponseOwner>>,
+
+    #[serde(rename = "title")]
+    #[serde(deserialize_with = "crate::required")]
+    pub title: String,
+}
+
+impl RexTitleResponse {
+    pub fn new(title: impl Into<String>) -> Self {
+        Self {
+            owner: crate::Field::Missing,
+            title: title.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_owner(mut self, value: impl Into<Option<RexTitleResponseOwner>>) -> Self {
+        self.owner = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_owner(mut self) -> Self {
+        self.owner = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexTitleResponseOwner {
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "pid")]
+    #[serde(deserialize_with = "crate::required")]
+    pub pid: crate::Pid,
+}
+
+impl RexTitleResponseOwner {
+    pub fn new(name: impl Into<String>, pid: impl Into<crate::Pid>) -> Self {
+        Self {
+            name: name.into(),
+            pid: pid.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexUploadBeginRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexUploadBeginRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexUploadBeginRequest {
+    pub fn new(
+        args: RexUploadBeginRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexUploadBeginRequestArgs {
+    #[serde(rename = "batch")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub batch: crate::Field<String>,
+
+    #[serde(rename = "count")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub count: crate::Field<crate::Integer>,
+
+    #[serde(rename = "index")]
+    #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
+    pub index: crate::Field<crate::Integer>,
+
+    #[serde(rename = "name")]
+    #[serde(deserialize_with = "crate::required")]
+    pub name: String,
+
+    #[serde(rename = "ref")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ref_: String,
+
+    #[serde(rename = "size")]
+    #[serde(deserialize_with = "crate::required")]
+    pub size: crate::Integer,
+}
+
+impl RexUploadBeginRequestArgs {
+    pub fn new(
+        name: impl Into<String>,
+        ref_: impl Into<String>,
+        size: impl Into<crate::Integer>,
+    ) -> Self {
+        Self {
+            batch: crate::Field::Missing,
+            count: crate::Field::Missing,
+            index: crate::Field::Missing,
+            name: name.into(),
+            ref_: ref_.into(),
+            size: size.into(),
+        }
+    }
+
+    #[must_use]
+    pub fn with_batch(mut self, value: impl Into<String>) -> Self {
+        self.batch = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_batch(mut self) -> Self {
+        self.batch = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_count(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.count = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_count(mut self) -> Self {
+        self.count = crate::Field::Missing;
+        self
+    }
+
+    #[must_use]
+    pub fn with_index(mut self, value: impl Into<crate::Integer>) -> Self {
+        self.index = crate::Field::Present(value.into());
+        self
+    }
+
+    #[must_use]
+    pub fn without_index(mut self) -> Self {
+        self.index = crate::Field::Missing;
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexUploadBeginResponse {
+    #[serde(rename = "expires_in_ms")]
+    #[serde(deserialize_with = "crate::required")]
+    pub expires_in_ms: u64,
+
+    #[serde(rename = "ticket")]
+    #[serde(deserialize_with = "crate::required")]
+    pub ticket: String,
+}
+
+impl RexUploadBeginResponse {
+    pub fn new(expires_in_ms: u64, ticket: impl Into<String>) -> Self {
+        Self {
+            expires_in_ms,
+            ticket: ticket.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexUrlClickedPayload {
+    #[serde(rename = "url")]
+    #[serde(deserialize_with = "crate::required")]
+    pub url: String,
+}
+
+impl RexUrlClickedPayload {
+    pub fn new(url: impl Into<String>) -> Self {
+        Self { url: url.into() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexWriteRequest {
+    #[serde(rename = "args")]
+    #[serde(deserialize_with = "crate::required")]
+    pub args: RexWriteRequestArgs,
+
+    #[serde(rename = "block_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub block_id: crate::BlockId,
+
+    #[serde(rename = "session_id")]
+    #[serde(deserialize_with = "crate::required")]
+    pub session_id: crate::SessionId,
+}
+
+impl RexWriteRequest {
+    pub fn new(
+        args: RexWriteRequestArgs,
+        block_id: impl Into<crate::BlockId>,
+        session_id: impl Into<crate::SessionId>,
+    ) -> Self {
+        Self {
+            args,
+            block_id: block_id.into(),
+            session_id: session_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexWriteRequestArgs {
+    #[serde(rename = "data")]
+    #[serde(deserialize_with = "crate::required")]
+    pub data: String,
+}
+
+impl RexWriteRequestArgs {
+    pub fn new(data: impl Into<String>) -> Self {
+        Self { data: data.into() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RexWriteResponse {
+    #[serde(rename = "bytes_written")]
+    #[serde(deserialize_with = "crate::required")]
+    pub bytes_written: crate::Integer,
+}
+
+impl RexWriteResponse {
+    pub fn new(bytes_written: impl Into<crate::Integer>) -> Self {
+        Self {
+            bytes_written: bytes_written.into(),
         }
     }
 }
@@ -12919,7 +12890,7 @@ impl SessionAttachRequest {
 pub struct SessionAttachResponse {
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: String,
+    pub client_id: crate::ClientId,
 
     #[serde(rename = "view")]
     #[serde(deserialize_with = "crate::required")]
@@ -12927,11 +12898,8 @@ pub struct SessionAttachResponse {
 }
 
 impl SessionAttachResponse {
-    pub fn new(client_id: impl Into<String>, view: SessionAttachResponseView) -> Self {
-        Self {
-            client_id: client_id.into(),
-            view,
-        }
+    pub fn new(client_id: crate::ClientId, view: SessionAttachResponseView) -> Self {
+        Self { client_id, view }
     }
 }
 
@@ -13479,7 +13447,7 @@ pub struct SessionBootstrapResponse {
 
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: String,
+    pub client_id: crate::ClientId,
 
     #[serde(rename = "data_tickets")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
@@ -13497,14 +13465,14 @@ pub struct SessionBootstrapResponse {
 impl SessionBootstrapResponse {
     pub fn new(
         attach_all: SessionBootstrapResponseAttachAll,
-        client_id: impl Into<String>,
+        client_id: crate::ClientId,
         selected_session: impl Into<Option<SessionBootstrapResponseSelectedSession>>,
         server_status: SessionBootstrapResponseServerStatus,
     ) -> Self {
         Self {
             attach_all,
             attached_sessions: crate::Field::Missing,
-            client_id: client_id.into(),
+            client_id,
             data_tickets: crate::Field::Missing,
             selected_session: selected_session.into(),
             server_status,
@@ -16581,7 +16549,7 @@ impl SessionListClientsResponse {
 pub struct SessionListClientsResponseClientsItem {
     #[serde(rename = "client_id")]
     #[serde(deserialize_with = "crate::required")]
-    pub client_id: Option<String>,
+    pub client_id: Option<crate::ClientId>,
 
     #[serde(rename = "connected_at")]
     #[serde(deserialize_with = "crate::required")]
@@ -16606,7 +16574,7 @@ pub struct SessionListClientsResponseClientsItem {
 
 impl SessionListClientsResponseClientsItem {
     pub fn new(
-        client_id: impl Into<Option<String>>,
+        client_id: impl Into<Option<crate::ClientId>>,
         connected_at: impl Into<String>,
         principal: SessionListClientsResponseClientsItemPrincipal,
     ) -> Self {
@@ -19005,7 +18973,7 @@ pub struct TargetCompleteRequestContext {
 
     #[serde(rename = "client_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_id: crate::Field<String>,
+    pub client_id: crate::Field<crate::ClientId>,
 
     #[serde(rename = "session_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
@@ -19034,8 +19002,8 @@ impl TargetCompleteRequestContext {
     }
 
     #[must_use]
-    pub fn with_client_id(mut self, value: impl Into<String>) -> Self {
-        self.client_id = crate::Field::Present(value.into());
+    pub fn with_client_id(mut self, value: crate::ClientId) -> Self {
+        self.client_id = crate::Field::Present(value);
         self
     }
 
@@ -19170,7 +19138,7 @@ pub struct TargetCompleteResponseCompletionsItemTarget {
 
     #[serde(rename = "client_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_id: crate::Field<String>,
+    pub client_id: crate::Field<crate::ClientId>,
 
     #[serde(rename = "kind")]
     #[serde(deserialize_with = "crate::required")]
@@ -19224,8 +19192,8 @@ impl TargetCompleteResponseCompletionsItemTarget {
     }
 
     #[must_use]
-    pub fn with_client_id(mut self, value: impl Into<String>) -> Self {
-        self.client_id = crate::Field::Present(value.into());
+    pub fn with_client_id(mut self, value: crate::ClientId) -> Self {
+        self.client_id = crate::Field::Present(value);
         self
     }
 
@@ -19351,7 +19319,7 @@ pub struct TargetResolveRequestContext {
 
     #[serde(rename = "client_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_id: crate::Field<String>,
+    pub client_id: crate::Field<crate::ClientId>,
 
     #[serde(rename = "session_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
@@ -19380,8 +19348,8 @@ impl TargetResolveRequestContext {
     }
 
     #[must_use]
-    pub fn with_client_id(mut self, value: impl Into<String>) -> Self {
-        self.client_id = crate::Field::Present(value.into());
+    pub fn with_client_id(mut self, value: crate::ClientId) -> Self {
+        self.client_id = crate::Field::Present(value);
         self
     }
 
@@ -19564,7 +19532,7 @@ pub struct TargetResolveResponseResultsItemCandidatesItem {
 
     #[serde(rename = "client_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_id: crate::Field<String>,
+    pub client_id: crate::Field<crate::ClientId>,
 
     #[serde(rename = "kind")]
     #[serde(deserialize_with = "crate::required")]
@@ -19618,8 +19586,8 @@ impl TargetResolveResponseResultsItemCandidatesItem {
     }
 
     #[must_use]
-    pub fn with_client_id(mut self, value: impl Into<String>) -> Self {
-        self.client_id = crate::Field::Present(value.into());
+    pub fn with_client_id(mut self, value: crate::ClientId) -> Self {
+        self.client_id = crate::Field::Present(value);
         self
     }
 
@@ -19687,7 +19655,7 @@ pub struct TargetResolveResponseResultsItemTarget {
 
     #[serde(rename = "client_id")]
     #[serde(default, skip_serializing_if = "crate::Field::is_missing")]
-    pub client_id: crate::Field<String>,
+    pub client_id: crate::Field<crate::ClientId>,
 
     #[serde(rename = "kind")]
     #[serde(deserialize_with = "crate::required")]
@@ -19741,8 +19709,8 @@ impl TargetResolveResponseResultsItemTarget {
     }
 
     #[must_use]
-    pub fn with_client_id(mut self, value: impl Into<String>) -> Self {
-        self.client_id = crate::Field::Present(value.into());
+    pub fn with_client_id(mut self, value: crate::ClientId) -> Self {
+        self.client_id = crate::Field::Present(value);
         self
     }
 
@@ -19946,243 +19914,243 @@ pub mod methods {
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalOnboardingSetStep;
+    pub struct RexSetStep;
 
-    impl crate::Method for ComSuperlogicalOnboardingSetStep {
-        type Request = super::ComSuperlogicalOnboardingSetStepRequest;
+    impl crate::Method for RexSetStep {
+        type Request = super::RexSetStepRequest;
 
-        type Response = super::ComSuperlogicalOnboardingSetStepResponse;
+        type Response = super::RexSetStepResponse;
 
         const NAME: &'static str = "com.superlogical.onboarding.set_step";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalOnboardingState;
+    pub struct RexState;
 
-    impl crate::Method for ComSuperlogicalOnboardingState {
-        type Request = super::ComSuperlogicalOnboardingStateRequest;
+    impl crate::Method for RexState {
+        type Request = super::RexStateRequest;
 
-        type Response = super::ComSuperlogicalOnboardingStateResponse;
+        type Response = super::RexStateResponse;
 
         const NAME: &'static str = "com.superlogical.onboarding.state";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalBlobRead;
+    pub struct RexBlobRead;
 
-    impl crate::Method for ComSuperlogicalTerminalBlobRead {
-        type Request = super::ComSuperlogicalTerminalBlobReadRequest;
+    impl crate::Method for RexBlobRead {
+        type Request = super::RexBlobReadRequest;
 
-        type Response = super::ComSuperlogicalTerminalBlobReadResponse;
+        type Response = super::RexBlobReadResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.blob_read";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalClear;
+    pub struct RexClear;
 
-    impl crate::Method for ComSuperlogicalTerminalClear {
-        type Request = super::ComSuperlogicalTerminalClearRequest;
+    impl crate::Method for RexClear {
+        type Request = super::RexClearRequest;
 
-        type Response = super::ComSuperlogicalTerminalClearResponse;
+        type Response = super::RexClearResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.clear";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalClipboardRead;
+    pub struct RexClipboardRead;
 
-    impl crate::Method for ComSuperlogicalTerminalClipboardRead {
-        type Request = super::ComSuperlogicalTerminalClipboardReadRequest;
+    impl crate::Method for RexClipboardRead {
+        type Request = super::RexClipboardReadRequest;
 
-        type Response = super::ComSuperlogicalTerminalClipboardReadResponse;
+        type Response = super::RexClipboardReadResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.clipboard_read";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalDownloadBegin;
+    pub struct RexDownloadBegin;
 
-    impl crate::Method for ComSuperlogicalTerminalDownloadBegin {
-        type Request = super::ComSuperlogicalTerminalDownloadBeginRequest;
+    impl crate::Method for RexDownloadBegin {
+        type Request = super::RexDownloadBeginRequest;
 
-        type Response = super::ComSuperlogicalTerminalDownloadBeginResponse;
+        type Response = super::RexDownloadBeginResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.download_begin";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalFormat;
+    pub struct RexFormat;
 
-    impl crate::Method for ComSuperlogicalTerminalFormat {
-        type Request = super::ComSuperlogicalTerminalFormatRequest;
+    impl crate::Method for RexFormat {
+        type Request = super::RexFormatRequest;
 
-        type Response = super::ComSuperlogicalTerminalFormatResponse;
+        type Response = super::RexFormatResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.format";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalInputMode;
+    pub struct RexInputMode;
 
-    impl crate::Method for ComSuperlogicalTerminalInputMode {
-        type Request = super::ComSuperlogicalTerminalInputModeRequest;
+    impl crate::Method for RexInputMode {
+        type Request = super::RexInputModeRequest;
 
-        type Response = super::ComSuperlogicalTerminalInputModeResponse;
+        type Response = super::RexInputModeResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.input_mode";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalListDir;
+    pub struct RexListDir;
 
-    impl crate::Method for ComSuperlogicalTerminalListDir {
-        type Request = super::ComSuperlogicalTerminalListDirRequest;
+    impl crate::Method for RexListDir {
+        type Request = super::RexListDirRequest;
 
-        type Response = super::ComSuperlogicalTerminalListDirResponse;
+        type Response = super::RexListDirResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.list_dir";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalModes;
+    pub struct RexModes;
 
-    impl crate::Method for ComSuperlogicalTerminalModes {
-        type Request = super::ComSuperlogicalTerminalModesRequest;
+    impl crate::Method for RexModes {
+        type Request = super::RexModesRequest;
 
-        type Response = super::ComSuperlogicalTerminalModesResponse;
+        type Response = super::RexModesResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.modes";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalPorts;
+    pub struct RexPorts;
 
-    impl crate::Method for ComSuperlogicalTerminalPorts {
-        type Request = super::ComSuperlogicalTerminalPortsRequest;
+    impl crate::Method for RexPorts {
+        type Request = super::RexPortsRequest;
 
-        type Response = super::ComSuperlogicalTerminalPortsResponse;
+        type Response = super::RexPortsResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.ports";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalProcess;
+    pub struct RexProcess;
 
-    impl crate::Method for ComSuperlogicalTerminalProcess {
-        type Request = super::ComSuperlogicalTerminalProcessRequest;
+    impl crate::Method for RexProcess {
+        type Request = super::RexProcessRequest;
 
-        type Response = super::ComSuperlogicalTerminalProcessResponse;
+        type Response = super::RexProcessResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.process";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalProgramStatus;
+    pub struct RexProgramStatus;
 
-    impl crate::Method for ComSuperlogicalTerminalProgramStatus {
-        type Request = super::ComSuperlogicalTerminalProgramStatusRequest;
+    impl crate::Method for RexProgramStatus {
+        type Request = super::RexProgramStatusRequest;
 
-        type Response = super::ComSuperlogicalTerminalProgramStatusResponse;
+        type Response = super::RexProgramStatusResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.program_status";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalPwd;
+    pub struct RexPwd;
 
-    impl crate::Method for ComSuperlogicalTerminalPwd {
-        type Request = super::ComSuperlogicalTerminalPwdRequest;
+    impl crate::Method for RexPwd {
+        type Request = super::RexPwdRequest;
 
-        type Response = super::ComSuperlogicalTerminalPwdResponse;
+        type Response = super::RexPwdResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.pwd";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalReset;
+    pub struct RexReset;
 
-    impl crate::Method for ComSuperlogicalTerminalReset {
-        type Request = super::ComSuperlogicalTerminalResetRequest;
+    impl crate::Method for RexReset {
+        type Request = super::RexResetRequest;
 
-        type Response = super::ComSuperlogicalTerminalResetResponse;
+        type Response = super::RexResetResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.reset";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalResize;
+    pub struct RexResize;
 
-    impl crate::Method for ComSuperlogicalTerminalResize {
-        type Request = super::ComSuperlogicalTerminalResizeRequest;
+    impl crate::Method for RexResize {
+        type Request = super::RexResizeRequest;
 
-        type Response = super::ComSuperlogicalTerminalResizeResponse;
+        type Response = super::RexResizeResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.resize";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalSetTheme;
+    pub struct RexSetTheme;
 
-    impl crate::Method for ComSuperlogicalTerminalSetTheme {
-        type Request = super::ComSuperlogicalTerminalSetThemeRequest;
+    impl crate::Method for RexSetTheme {
+        type Request = super::RexSetThemeRequest;
 
-        type Response = super::ComSuperlogicalTerminalSetThemeResponse;
+        type Response = super::RexSetThemeResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.set_theme";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalSize;
+    pub struct RexSize;
 
-    impl crate::Method for ComSuperlogicalTerminalSize {
-        type Request = super::ComSuperlogicalTerminalSizeRequest;
+    impl crate::Method for RexSize {
+        type Request = super::RexSizeRequest;
 
-        type Response = super::ComSuperlogicalTerminalSizeResponse;
+        type Response = super::RexSizeResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.size";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalTitle;
+    pub struct RexTitle;
 
-    impl crate::Method for ComSuperlogicalTerminalTitle {
-        type Request = super::ComSuperlogicalTerminalTitleRequest;
+    impl crate::Method for RexTitle {
+        type Request = super::RexTitleRequest;
 
-        type Response = super::ComSuperlogicalTerminalTitleResponse;
+        type Response = super::RexTitleResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.title";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalUploadBegin;
+    pub struct RexUploadBegin;
 
-    impl crate::Method for ComSuperlogicalTerminalUploadBegin {
-        type Request = super::ComSuperlogicalTerminalUploadBeginRequest;
+    impl crate::Method for RexUploadBegin {
+        type Request = super::RexUploadBeginRequest;
 
-        type Response = super::ComSuperlogicalTerminalUploadBeginResponse;
+        type Response = super::RexUploadBeginResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.upload_begin";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTerminalWrite;
+    pub struct RexWrite;
 
-    impl crate::Method for ComSuperlogicalTerminalWrite {
-        type Request = super::ComSuperlogicalTerminalWriteRequest;
+    impl crate::Method for RexWrite {
+        type Request = super::RexWriteRequest;
 
-        type Response = super::ComSuperlogicalTerminalWriteResponse;
+        type Response = super::RexWriteResponse;
 
         const NAME: &'static str = "com.superlogical.terminal.write";
     }
 
     #[derive(Debug)]
-    pub struct ComSuperlogicalTunnelInfo;
+    pub struct RexInfo;
 
-    impl crate::Method for ComSuperlogicalTunnelInfo {
-        type Request = super::ComSuperlogicalTunnelInfoRequest;
+    impl crate::Method for RexInfo {
+        type Request = super::RexInfoRequest;
 
-        type Response = super::ComSuperlogicalTunnelInfoResponse;
+        type Response = super::RexInfoResponse;
 
         const NAME: &'static str = "com.superlogical.tunnel.info";
     }
@@ -20860,194 +20828,194 @@ pub mod methods {
 }
 
 pub mod flavors {
-    pub struct ComSuperlogicalOnboardingOnboarding;
+    pub struct RexOnboarding;
 
-    impl crate::Flavor for ComSuperlogicalOnboardingOnboarding {
-        type Options = super::ComSuperlogicalOnboardingOnboardingOptions;
+    impl crate::Flavor for RexOnboarding {
+        type Options = super::RexOnboardingOptions;
 
         const NAME: &'static str = "com.superlogical.onboarding.onboarding";
     }
 
-    pub struct ComSuperlogicalTerminalShell;
+    pub struct RexShell;
 
-    impl crate::Flavor for ComSuperlogicalTerminalShell {
-        type Options = super::ComSuperlogicalTerminalShellOptions;
+    impl crate::Flavor for RexShell {
+        type Options = super::RexShellOptions;
 
         const NAME: &'static str = "com.superlogical.terminal.shell";
     }
 
-    pub struct ComSuperlogicalTunnelDial;
+    pub struct RexDial;
 
-    impl crate::Flavor for ComSuperlogicalTunnelDial {
-        type Options = super::ComSuperlogicalTunnelDialOptions;
+    impl crate::Flavor for RexDial {
+        type Options = super::RexDialOptions;
 
         const NAME: &'static str = "com.superlogical.tunnel.dial";
     }
 
-    pub struct ComSuperlogicalTunnelListen;
+    pub struct RexListen;
 
-    impl crate::Flavor for ComSuperlogicalTunnelListen {
-        type Options = super::ComSuperlogicalTunnelListenOptions;
+    impl crate::Flavor for RexListen {
+        type Options = super::RexListenOptions;
 
         const NAME: &'static str = "com.superlogical.tunnel.listen";
     }
 }
 
 pub mod block_events {
-    pub struct ComSuperlogicalOnboardingStepChanged;
+    pub struct RexStepChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalOnboardingStepChanged {
-        type Payload = super::ComSuperlogicalOnboardingStepChangedPayload;
+    impl crate::BlockEvent for RexStepChanged {
+        type Payload = super::RexStepChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.onboarding";
 
         const NAME: &'static str = "step_changed";
     }
 
-    pub struct ComSuperlogicalTerminalBell;
+    pub struct RexBell;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalBell {
-        type Payload = super::ComSuperlogicalTerminalBellPayload;
+    impl crate::BlockEvent for RexBell {
+        type Payload = super::RexBellPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "bell";
     }
 
-    pub struct ComSuperlogicalTerminalChildExited;
+    pub struct RexChildExited;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalChildExited {
-        type Payload = super::ComSuperlogicalTerminalChildExitedPayload;
+    impl crate::BlockEvent for RexChildExited {
+        type Payload = super::RexChildExitedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "child_exited";
     }
 
-    pub struct ComSuperlogicalTerminalClipboardWritten;
+    pub struct RexClipboardWritten;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalClipboardWritten {
-        type Payload = super::ComSuperlogicalTerminalClipboardWrittenPayload;
+    impl crate::BlockEvent for RexClipboardWritten {
+        type Payload = super::RexClipboardWrittenPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "clipboard_written";
     }
 
-    pub struct ComSuperlogicalTerminalDesktopNotification;
+    pub struct RexDesktopNotification;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalDesktopNotification {
-        type Payload = super::ComSuperlogicalTerminalDesktopNotificationPayload;
+    impl crate::BlockEvent for RexDesktopNotification {
+        type Payload = super::RexDesktopNotificationPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "desktop_notification";
     }
 
-    pub struct ComSuperlogicalTerminalPortsChanged;
+    pub struct RexPortsChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalPortsChanged {
-        type Payload = super::ComSuperlogicalTerminalPortsChangedPayload;
+    impl crate::BlockEvent for RexPortsChanged {
+        type Payload = super::RexPortsChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "ports_changed";
     }
 
-    pub struct ComSuperlogicalTerminalProcessChanged;
+    pub struct RexProcessChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalProcessChanged {
-        type Payload = super::ComSuperlogicalTerminalProcessChangedPayload;
+    impl crate::BlockEvent for RexProcessChanged {
+        type Payload = super::RexProcessChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "process_changed";
     }
 
-    pub struct ComSuperlogicalTerminalProgramStatusChanged;
+    pub struct RexProgramStatusChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalProgramStatusChanged {
-        type Payload = super::ComSuperlogicalTerminalProgramStatusChangedPayload;
+    impl crate::BlockEvent for RexProgramStatusChanged {
+        type Payload = super::RexProgramStatusChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "program_status_changed";
     }
 
-    pub struct ComSuperlogicalTerminalProgramStatusRemoved;
+    pub struct RexProgramStatusRemoved;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalProgramStatusRemoved {
-        type Payload = super::ComSuperlogicalTerminalProgramStatusRemovedPayload;
+    impl crate::BlockEvent for RexProgramStatusRemoved {
+        type Payload = super::RexProgramStatusRemovedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "program_status_removed";
     }
 
-    pub struct ComSuperlogicalTerminalProgressReport;
+    pub struct RexProgressReport;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalProgressReport {
-        type Payload = super::ComSuperlogicalTerminalProgressReportPayload;
+    impl crate::BlockEvent for RexProgressReport {
+        type Payload = super::RexProgressReportPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "progress_report";
     }
 
-    pub struct ComSuperlogicalTerminalPwdChanged;
+    pub struct RexPwdChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalPwdChanged {
-        type Payload = super::ComSuperlogicalTerminalPwdChangedPayload;
+    impl crate::BlockEvent for RexPwdChanged {
+        type Payload = super::RexPwdChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "pwd_changed";
     }
 
-    pub struct ComSuperlogicalTerminalSelectionCopied;
+    pub struct RexSelectionCopied;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalSelectionCopied {
-        type Payload = super::ComSuperlogicalTerminalSelectionCopiedPayload;
+    impl crate::BlockEvent for RexSelectionCopied {
+        type Payload = super::RexSelectionCopiedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "selection_copied";
     }
 
-    pub struct ComSuperlogicalTerminalSizeChanged;
+    pub struct RexSizeChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalSizeChanged {
-        type Payload = super::ComSuperlogicalTerminalSizeChangedPayload;
+    impl crate::BlockEvent for RexSizeChanged {
+        type Payload = super::RexSizeChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "size_changed";
     }
 
-    pub struct ComSuperlogicalTerminalTitleChanged;
+    pub struct RexTitleChanged;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalTitleChanged {
-        type Payload = super::ComSuperlogicalTerminalTitleChangedPayload;
+    impl crate::BlockEvent for RexTitleChanged {
+        type Payload = super::RexTitleChangedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "title_changed";
     }
 
-    pub struct ComSuperlogicalTerminalUrlClicked;
+    pub struct RexUrlClicked;
 
-    impl crate::BlockEvent for ComSuperlogicalTerminalUrlClicked {
-        type Payload = super::ComSuperlogicalTerminalUrlClickedPayload;
+    impl crate::BlockEvent for RexUrlClicked {
+        type Payload = super::RexUrlClickedPayload;
 
         const CREATOR: &'static str = "com.superlogical.terminal";
 
         const NAME: &'static str = "url_clicked";
     }
 
-    pub struct ComSuperlogicalTunnelConnectionRequested;
+    pub struct RexConnectionRequested;
 
-    impl crate::BlockEvent for ComSuperlogicalTunnelConnectionRequested {
-        type Payload = super::ComSuperlogicalTunnelConnectionRequestedPayload;
+    impl crate::BlockEvent for RexConnectionRequested {
+        type Payload = super::RexConnectionRequestedPayload;
 
         const CREATOR: &'static str = "com.superlogical.tunnel";
 
@@ -21144,178 +21112,147 @@ impl crate::Client {
 
     pub async fn onboarding_set_step(
         &self,
-        request: &ComSuperlogicalOnboardingSetStepRequest,
-    ) -> crate::Result<ComSuperlogicalOnboardingSetStepResponse> {
-        self.call::<methods::ComSuperlogicalOnboardingSetStep>(request)
-            .await
+        request: &RexSetStepRequest,
+    ) -> crate::Result<RexSetStepResponse> {
+        self.call::<methods::RexSetStep>(request).await
     }
 
     pub async fn onboarding_state(
         &self,
-        request: &ComSuperlogicalOnboardingStateRequest,
-    ) -> crate::Result<ComSuperlogicalOnboardingStateResponse> {
-        self.call::<methods::ComSuperlogicalOnboardingState>(request)
-            .await
+        request: &RexStateRequest,
+    ) -> crate::Result<RexStateResponse> {
+        self.call::<methods::RexState>(request).await
     }
 
     pub async fn terminal_blob_read(
         &self,
-        request: &ComSuperlogicalTerminalBlobReadRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalBlobReadResponse> {
-        self.call::<methods::ComSuperlogicalTerminalBlobRead>(request)
-            .await
+        request: &RexBlobReadRequest,
+    ) -> crate::Result<RexBlobReadResponse> {
+        self.call::<methods::RexBlobRead>(request).await
     }
 
     pub async fn terminal_clear(
         &self,
-        request: &ComSuperlogicalTerminalClearRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalClearResponse> {
-        self.call::<methods::ComSuperlogicalTerminalClear>(request)
-            .await
+        request: &RexClearRequest,
+    ) -> crate::Result<RexClearResponse> {
+        self.call::<methods::RexClear>(request).await
     }
 
     pub async fn terminal_clipboard_read(
         &self,
-        request: &ComSuperlogicalTerminalClipboardReadRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalClipboardReadResponse> {
-        self.call::<methods::ComSuperlogicalTerminalClipboardRead>(request)
-            .await
+        request: &RexClipboardReadRequest,
+    ) -> crate::Result<RexClipboardReadResponse> {
+        self.call::<methods::RexClipboardRead>(request).await
     }
 
     pub async fn terminal_download_begin(
         &self,
-        request: &ComSuperlogicalTerminalDownloadBeginRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalDownloadBeginResponse> {
-        self.call::<methods::ComSuperlogicalTerminalDownloadBegin>(request)
-            .await
+        request: &RexDownloadBeginRequest,
+    ) -> crate::Result<RexDownloadBeginResponse> {
+        self.call::<methods::RexDownloadBegin>(request).await
     }
 
     pub async fn terminal_format(
         &self,
-        request: &ComSuperlogicalTerminalFormatRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalFormatResponse> {
-        self.call::<methods::ComSuperlogicalTerminalFormat>(request)
-            .await
+        request: &RexFormatRequest,
+    ) -> crate::Result<RexFormatResponse> {
+        self.call::<methods::RexFormat>(request).await
     }
 
     pub async fn terminal_input_mode(
         &self,
-        request: &ComSuperlogicalTerminalInputModeRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalInputModeResponse> {
-        self.call::<methods::ComSuperlogicalTerminalInputMode>(request)
-            .await
+        request: &RexInputModeRequest,
+    ) -> crate::Result<RexInputModeResponse> {
+        self.call::<methods::RexInputMode>(request).await
     }
 
     pub async fn terminal_list_dir(
         &self,
-        request: &ComSuperlogicalTerminalListDirRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalListDirResponse> {
-        self.call::<methods::ComSuperlogicalTerminalListDir>(request)
-            .await
+        request: &RexListDirRequest,
+    ) -> crate::Result<RexListDirResponse> {
+        self.call::<methods::RexListDir>(request).await
     }
 
     pub async fn terminal_modes(
         &self,
-        request: &ComSuperlogicalTerminalModesRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalModesResponse> {
-        self.call::<methods::ComSuperlogicalTerminalModes>(request)
-            .await
+        request: &RexModesRequest,
+    ) -> crate::Result<RexModesResponse> {
+        self.call::<methods::RexModes>(request).await
     }
 
     pub async fn terminal_ports(
         &self,
-        request: &ComSuperlogicalTerminalPortsRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalPortsResponse> {
-        self.call::<methods::ComSuperlogicalTerminalPorts>(request)
-            .await
+        request: &RexPortsRequest,
+    ) -> crate::Result<RexPortsResponse> {
+        self.call::<methods::RexPorts>(request).await
     }
 
     pub async fn terminal_process(
         &self,
-        request: &ComSuperlogicalTerminalProcessRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalProcessResponse> {
-        self.call::<methods::ComSuperlogicalTerminalProcess>(request)
-            .await
+        request: &RexProcessRequest,
+    ) -> crate::Result<RexProcessResponse> {
+        self.call::<methods::RexProcess>(request).await
     }
 
     pub async fn terminal_program_status(
         &self,
-        request: &ComSuperlogicalTerminalProgramStatusRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalProgramStatusResponse> {
-        self.call::<methods::ComSuperlogicalTerminalProgramStatus>(request)
-            .await
+        request: &RexProgramStatusRequest,
+    ) -> crate::Result<RexProgramStatusResponse> {
+        self.call::<methods::RexProgramStatus>(request).await
     }
 
-    pub async fn terminal_pwd(
-        &self,
-        request: &ComSuperlogicalTerminalPwdRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalPwdResponse> {
-        self.call::<methods::ComSuperlogicalTerminalPwd>(request)
-            .await
+    pub async fn terminal_pwd(&self, request: &RexPwdRequest) -> crate::Result<RexPwdResponse> {
+        self.call::<methods::RexPwd>(request).await
     }
 
     pub async fn terminal_reset(
         &self,
-        request: &ComSuperlogicalTerminalResetRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalResetResponse> {
-        self.call::<methods::ComSuperlogicalTerminalReset>(request)
-            .await
+        request: &RexResetRequest,
+    ) -> crate::Result<RexResetResponse> {
+        self.call::<methods::RexReset>(request).await
     }
 
     pub async fn terminal_resize(
         &self,
-        request: &ComSuperlogicalTerminalResizeRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalResizeResponse> {
-        self.call::<methods::ComSuperlogicalTerminalResize>(request)
-            .await
+        request: &RexResizeRequest,
+    ) -> crate::Result<RexResizeResponse> {
+        self.call::<methods::RexResize>(request).await
     }
 
     pub async fn terminal_set_theme(
         &self,
-        request: &ComSuperlogicalTerminalSetThemeRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalSetThemeResponse> {
-        self.call::<methods::ComSuperlogicalTerminalSetTheme>(request)
-            .await
+        request: &RexSetThemeRequest,
+    ) -> crate::Result<RexSetThemeResponse> {
+        self.call::<methods::RexSetTheme>(request).await
     }
 
-    pub async fn terminal_size(
-        &self,
-        request: &ComSuperlogicalTerminalSizeRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalSizeResponse> {
-        self.call::<methods::ComSuperlogicalTerminalSize>(request)
-            .await
+    pub async fn terminal_size(&self, request: &RexSizeRequest) -> crate::Result<RexSizeResponse> {
+        self.call::<methods::RexSize>(request).await
     }
 
     pub async fn terminal_title(
         &self,
-        request: &ComSuperlogicalTerminalTitleRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalTitleResponse> {
-        self.call::<methods::ComSuperlogicalTerminalTitle>(request)
-            .await
+        request: &RexTitleRequest,
+    ) -> crate::Result<RexTitleResponse> {
+        self.call::<methods::RexTitle>(request).await
     }
 
     pub async fn terminal_upload_begin(
         &self,
-        request: &ComSuperlogicalTerminalUploadBeginRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalUploadBeginResponse> {
-        self.call::<methods::ComSuperlogicalTerminalUploadBegin>(request)
-            .await
+        request: &RexUploadBeginRequest,
+    ) -> crate::Result<RexUploadBeginResponse> {
+        self.call::<methods::RexUploadBegin>(request).await
     }
 
     pub async fn terminal_write(
         &self,
-        request: &ComSuperlogicalTerminalWriteRequest,
-    ) -> crate::Result<ComSuperlogicalTerminalWriteResponse> {
-        self.call::<methods::ComSuperlogicalTerminalWrite>(request)
-            .await
+        request: &RexWriteRequest,
+    ) -> crate::Result<RexWriteResponse> {
+        self.call::<methods::RexWrite>(request).await
     }
 
-    pub async fn tunnel_info(
-        &self,
-        request: &ComSuperlogicalTunnelInfoRequest,
-    ) -> crate::Result<ComSuperlogicalTunnelInfoResponse> {
-        self.call::<methods::ComSuperlogicalTunnelInfo>(request)
-            .await
+    pub async fn tunnel_info(&self, request: &RexInfoRequest) -> crate::Result<RexInfoResponse> {
+        self.call::<methods::RexInfo>(request).await
     }
 
     pub async fn data_connect(

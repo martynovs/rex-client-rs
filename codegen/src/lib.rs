@@ -501,6 +501,22 @@ fn checked(s: &Value, path: &str, opaque: &mut Vec<String>) -> Result<BTreeMap<S
     Ok(anchors)
 }
 
+/// Rust type stem for a method, flavor, or block event.
+///
+/// `com.superlogical.<creator>.<item>` becomes `Rex<Item>`: the vendor and creator segments are
+/// dropped. Every other name keeps its full path, so third-party creators stay distinguishable.
+/// Two items that map to the same stem fail generation (see the collision checks) rather than
+/// being disambiguated silently.
+fn type_stem(name: &str) -> String {
+    match name
+        .strip_prefix("com.superlogical.")
+        .and_then(|rest| rest.split_once('.'))
+    {
+        Some((_creator, item)) => format!("Rex{}", pascal(item)),
+        None => pascal(name),
+    }
+}
+
 fn pascal(s: &str) -> String {
     let mut out = String::new();
     let mut upper = true;
@@ -821,7 +837,7 @@ pub fn generate(snapshot: &Snapshot) -> Result<Generated> {
     let mut event_code = String::from("pub mod block_events {\n");
     let mut marker_names = BTreeSet::new();
     for (name, m) in snapshot.methods()? {
-        let id = pascal(&name);
+        let id = type_stem(&name);
         if !marker_names.insert(id.clone()) {
             return Err(format!("method marker collision {id}"));
         }
@@ -832,6 +848,12 @@ pub fn generate(snapshot: &Snapshot) -> Result<Generated> {
             || [
                 "connect",
                 "connect_for_capture",
+                "connect_reconnecting",
+                "establish",
+                "welcome",
+                "ended",
+                "connection_state",
+                "watch_connection",
                 "revision",
                 "client_id",
                 "reconnect_token",
@@ -873,7 +895,7 @@ pub fn generate(snapshot: &Snapshot) -> Result<Generated> {
         let creator = text(c, "name")?;
         for f in array(c, "flavors")? {
             let name = text(f, "flavor")?;
-            let id = pascal(name);
+            let id = type_stem(name);
             if !names.insert(format!("flavor/{id}")) {
                 return Err(format!("flavor collision {id}"));
             }
@@ -883,7 +905,7 @@ pub fn generate(snapshot: &Snapshot) -> Result<Generated> {
         }
         if let Some(es) = c.pointer("/api/events").and_then(Value::as_object) {
             for (name, s) in es {
-                let id = pascal(&format!("{creator}.{name}"));
+                let id = type_stem(&format!("{creator}.{name}"));
                 if !names.insert(format!("event/{id}")) {
                     return Err(format!("event collision {id}"));
                 }

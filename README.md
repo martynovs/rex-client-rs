@@ -87,6 +87,17 @@ just live-test
 just inspect
 ```
 
+## Examples
+
+```sh
+cargo run --example inspect                          # read-only: server version and sessions
+cargo run --example reconnect -- 60                  # read-only: survive restarts and drops
+cargo run --example events -- session:<id> 30        # attach to a session, print typed events
+cargo run --example type_into_terminal -- session:<id> block:<id>   # MUTATES: types into a terminal
+```
+
+`reconnect` shows the opt-in reconnecting client and how to react to a new connection generation. `events` shows subscribing before attaching, using the attach reply's sequence number, and decoding block events into generated types. `type_into_terminal` types text into a terminal block and reads the screen back as text; it writes to a real terminal, so give it ids deliberately.
+
 ## Update to your server
 
 ```sh
@@ -109,7 +120,11 @@ Optional fields distinguish **absent** from **present null**. Open `kind` enums 
 
 Currently implemented: the native **control API**, generated method/flavor/block-event bindings, concurrent dispatch, and compatibility tooling.
 
-Not yet implemented: terminal binary snapshot rendering, data-stream resume, client-side TCP relay, automatic reconnect, Windows named pipes, or built-in SSH/Tailscale identity connectors. Tunnel control types exist; creating a tunnel block alone does not provide the local TCP relay.
+Out of scope by design: the data plane. This is a management client, so it does not open `/api/data` streams: no terminal output or binary snapshot rendering, no data-stream resume, and no TCP relay or file transfer (`rex.data.*`). Tunnel and terminal control types are generated, but creating a tunnel block alone does not forward any traffic.
+
+Not yet implemented: Windows named pipes, or built-in SSH/Tailscale identity connectors.
+
+Reconnecting is opt-in: `Client::connect_reconnecting` re-establishes a dropped connection, re-verifies the schema, and reports a new `generation` through `connection_state()`; it does not re-attach sessions or replay events (see the [guide](docs/generation.md)).
 
 Control events are not durable. A request timeout has an unknown execution outcome; calls are never retried automatically. Access to Rex can execute programs as its server account, so protect your endpoint and keep authorization in your application.
 
