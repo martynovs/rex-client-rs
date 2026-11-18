@@ -1,0 +1,32 @@
+[package]
+name = "rex-native-client"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+description = "Strongly typed async Rex client with schema-driven code generation"
+license = "MIT"
+repository = "https://github.com/martynovs/rex-client-rs"
+readme = "README.md"
+keywords = ["rex", "terminal", "websocket", "codegen"]
+categories = ["api-bindings", "asynchronous", "development-tools"]
+
+[workspace]
+members = ["codegen"]
+
+[dependencies]
+rex-schema = { path = "codegen" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["net", "io-util", "sync", "time", "macros", "rt-multi-thread"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake", "connect", "rustls-tls-native-roots"] }
+futures-util = { version = "0.3", features = ["sink"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[build-dependencies]
+rex-schema = { path = "codegen" }
+serde_json = "1"
+
+[[bin]]
+name = "rex-codegen"
+path = "src/bin/codegen.rs"
