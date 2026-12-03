@@ -2,7 +2,7 @@
 
 Detailed guide to the native client, schema generator, compatibility checks, and supported schema subset. Run the commands below from the repository root.
 
-Current snapshot: **Rex `0.1.0-preview.20`, API 16**. Generates **96 method bindings, 4 flavor-option types, and 16 block-event bindings** from the actual server's data.
+Current snapshot: **Rex Server `1.0.0-preview.1`, API 31**. Generates **107 method bindings, 5 flavor-option types, and 17 block-event bindings** from the actual server's data.
 
 ## Layout
 
@@ -78,8 +78,8 @@ Machine-readable JSON reports:
 
 ```json
 {
-  "old_revision": 16,
-  "new_revision": 16,
+  "old_revision": 31,
+  "new_revision": 31,
   "added": [],
   "removed": [],
   "changed": [],
@@ -121,7 +121,7 @@ cargo test --workspace --locked
 cargo run --bin rex-codegen -- verify
 ```
 
-Generated API revision comes from the captured server metadata, not a manually maintained `API_REVISION = 16` constant. A schema change produces actual Rust types, so incompatible downstream code can also fail to compile instead of being silently accepted.
+Generated API revision comes from the captured server metadata, not a manually maintained `API_REVISION` constant. A schema change produces actual Rust types, so incompatible downstream code can also fail to compile instead of being silently accepted.
 
 ### Standalone/offline generator
 
@@ -168,6 +168,7 @@ The manifest is written beside it as `generated/api.rs.manifest.json`.
 - Generic integer types support signed/unsigned 64-bit JSON through `Integer`; nonnegative-only schemas use `u64`. No narrowing to u16/u32 silently drops schema bounds: the runtime validator checks those bounds.
 - Runtime typed calls validate both outgoing and incoming JSON against the generated contract, including enums, bounds, array lengths, object keys, required/null distinctions, and RFC3339 date-time.
 - Numeric JSON integers are expected in integral JSON number representation; arbitrary-precision integers beyond the serde_json signed/unsigned 64-bit range are not supported. Number schemas use f64.
+- Disjoint `anyOf` branches can include bare type sets and the literal `false`. Terminal environment values are generated as a typed union of string, number, null, and `False`; `true` is rejected.
 - Defaults are annotations, **not automatically filled** into requests. Missing fields remain absent.
 - Free-text `validation_notes` are not executable schemas. Rules such as “send exactly one of these IDs” are still enforced by Rex; the generator does not pretend to infer business rules from prose.
 
@@ -356,6 +357,6 @@ The ignored live test verifies exact schema matching and concurrent typed server
 
 ## Source/data provenance
 
-- Pinned snapshot captured from your local Rex API 16, commit `e33d2481b81b202b2600a0f40bd440a5282653a9`.
+- Pinned snapshot captured from Rex Server API 31, commit `011a9bdf320fa186361db5cc134ff0aa5bf9bd83`.
 - Wire protocol from the running server's `/llms.txt` and the [Rex API documentation](https://www.superlogical.com/rex/docs/automate/server-api).
 - Snapshot capture omits runtime creator host IDs; published snapshots contain API definitions, not local machine identities.

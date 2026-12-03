@@ -1,9 +1,9 @@
 {
-  "api_revision": 16,
-  "fingerprint": "9b6e7e6a96ff3a3af5918e9b95736f705a22ab397fec8fb424ff436b7be38e49",
-  "methods": 96,
-  "flavors": 4,
-  "block_events": 16,
+  "api_revision": 31,
+  "fingerprint": "2f002f45df56df016ed0d0003852140bacb6a89c9e2e9c19941125ed99538206",
+  "methods": 107,
+  "flavors": 5,
+  "block_events": 17,
   "opaque_paths": [
     "method/block.event/request/properties/event/properties/payload",
     "method/block.method/request/properties/args",

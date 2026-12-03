@@ -67,6 +67,34 @@ fn terminal_flavor_options_are_typed() {
 }
 
 #[test]
+fn terminal_environment_values_round_trip_without_accepting_true() {
+    use api::RexShellOptionsEnvExtra;
+    use rex_native_client::False;
+    use serde_json::json;
+
+    for (wire, typed) in [
+        (
+            json!("hello"),
+            RexShellOptionsEnvExtra::Variant0("hello".into()),
+        ),
+        (json!(1.5), RexShellOptionsEnvExtra::Variant1(1.5)),
+        (json!(null), RexShellOptionsEnvExtra::Variant2(())),
+        (json!(false), RexShellOptionsEnvExtra::Variant3(False)),
+    ] {
+        let wire = json!({"env": {"TEST": wire}});
+        let options: api::RexShellOptions = serde_json::from_value(wire.clone()).unwrap();
+        let Field::Present(ref env) = options.env else {
+            panic!("expected env")
+        };
+        assert_eq!(env.additional_fields["TEST"], typed);
+        assert_eq!(serde_json::to_value(options).unwrap(), wire);
+    }
+    assert!(
+        serde_json::from_value::<api::RexShellOptions>(json!({"env": {"TEST": true}})).is_err()
+    );
+}
+
+#[test]
 fn terminal_format_is_an_enum_and_text_input_is_typed() {
     let args = api::RexFormatRequestArgs::new()
         .with_format(TerminalFormat::Vt)

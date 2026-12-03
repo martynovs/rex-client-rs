@@ -171,6 +171,29 @@ impl From<u64> for Integer {
     }
 }
 
+/// The JSON literal `false`, distinct from a boolean that can also be `true`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "bool", into = "bool")]
+pub struct False;
+
+impl TryFrom<bool> for False {
+    type Error = &'static str;
+
+    fn try_from(value: bool) -> std::result::Result<Self, Self::Error> {
+        if value {
+            Err("expected false")
+        } else {
+            Ok(Self)
+        }
+    }
+}
+
+impl From<False> for bool {
+    fn from(_: False) -> Self {
+        false
+    }
+}
+
 pub trait Method {
     type Request: Serialize + DeserializeOwned;
 

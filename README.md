@@ -7,7 +7,7 @@ A **strongly typed, async Rust client for [Rex](https://www.superlogical.com/rex
 
 Generate bindings from Rex's API discovery, review compatibility changes, and rebuild. Unsupported schemas fail explicitly instead of quietly becoming untyped JSON.
 
-> Unofficial client. The pinned snapshot targets Rex `0.1.0-preview.20`, API revision **16**. This is a control-client foundation, not a complete terminal renderer or agent runner.
+> Unofficial client. The pinned snapshot targets Rex Server `1.0.0-preview.1`, API revision **31**. This is a control-client foundation, not a complete terminal renderer or agent runner.
 
 ## Highlights
 

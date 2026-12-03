@@ -269,6 +269,7 @@ const KEYS: &[&str] = &[
     "minItems",
     "maxItems",
     "enum",
+    "const",
     "anyOf",
     "$anchor",
     "$ref",
@@ -290,6 +291,36 @@ fn types(s: &Value) -> Result<Vec<String>> {
             .collect(),
         _ => Err("invalid type declaration".into()),
     }
+}
+
+// Split bare type sets inside an anyOf into the same disjoint branches used
+// for checking and code generation. Constrained type sets still fail closed.
+fn any_of_branches(arms: &Value) -> Result<Vec<Value>> {
+    let arms = arms
+        .as_array()
+        .filter(|a| !a.is_empty())
+        .ok_or("anyOf must be a nonempty array")?;
+    let mut branches = Vec::new();
+    for arm in arms {
+        let ts = types(arm)?;
+        if ts.len() <= 1 {
+            branches.push(arm.clone());
+        } else {
+            let obj = arm.as_object().ok_or("expected anyOf schema object")?;
+            if obj
+                .keys()
+                .any(|k| !["type", "description", "title", "$comment"].contains(&k.as_str()))
+            {
+                return Err("unsupported constrained type set in anyOf".into());
+            }
+            for t in ts {
+                let mut branch = arm.clone();
+                branch["type"] = Value::String(t);
+                branches.push(branch);
+            }
+        }
+    }
+    Ok(branches)
 }
 
 fn check_schema(
@@ -347,6 +378,16 @@ fn check_schema(
         refs.push(r.into());
         return Ok(());
     }
+    if let Some(value) = s.get("const") {
+        if value != &Value::Bool(false)
+            || obj
+                .keys()
+                .any(|k| !["const", "description", "title", "$comment"].contains(&k.as_str()))
+        {
+            return Err(format!("{path}: only bare const false is supported"));
+        }
+        return Ok(());
+    }
     if let Some(arms) = s.get("anyOf") {
         if obj
             .keys()
@@ -354,22 +395,22 @@ fn check_schema(
         {
             return Err(format!("{path}: unsupported anyOf siblings"));
         }
-        let arms = arms
-            .as_array()
-            .filter(|a| !a.is_empty())
-            .ok_or("anyOf must be nonempty array")?;
+        let arms = any_of_branches(arms).map_err(|e| format!("{path}: {e}"))?;
         let mut kinds = BTreeSet::new();
         for (i, arm) in arms.iter().enumerate() {
+            check_schema(arm, &format!("{path}/anyOf/{i}"), anchors, refs, opaque)?;
             let ts = types(arm)?;
-            if ts.len() != 1 || !kinds.insert(ts[0].clone()) {
+            let kind = match ts.as_slice() {
+                [kind] if kind == "integer" => "number",
+                [kind] => kind,
+                [] if arm.get("const") == Some(&Value::Bool(false)) => "boolean",
+                _ => return Err(format!("{path}: anyOf branch has no single JSON type")),
+            };
+            if !kinds.insert(kind.to_owned()) {
                 return Err(format!(
-                    "{path}: anyOf branches must have distinct non-null JSON types"
+                    "{path}: anyOf branches must have disjoint JSON types"
                 ));
             }
-            if ts[0] == "null" || ts[0] == "integer" || ts[0] == "number" {
-                return Err(format!("{path}: unsupported overlapping/numeric anyOf"));
-            }
-            check_schema(arm, &format!("{path}/anyOf/{i}"), anchors, refs, opaque)?;
         }
         return Ok(());
     }
@@ -512,6 +553,9 @@ fn type_stem(name: &str) -> String {
         .strip_prefix("com.superlogical.")
         .and_then(|rest| rest.split_once('.'))
     {
+        // FS and terminal both offer download/upload. Keep existing terminal
+        // names while qualifying the new FS methods by creator.
+        Some(("fs", item)) if item != "fs" => format!("RexFs{}", pascal(item)),
         Some((_creator, item)) => format!("Rex{}", pascal(item)),
         None => pascal(name),
     }
@@ -671,8 +715,8 @@ impl Compiler {
         if let Some(v) = s.get("additionalProperties").filter(|v| v.is_object()) {
             self.collect_anchors(v, &format!("{name}Extra"))?;
         }
-        if let Some(arms) = s.get("anyOf").and_then(Value::as_array) {
-            for (i, v) in arms.iter().enumerate() {
+        if let Some(arms) = s.get("anyOf") {
+            for (i, v) in any_of_branches(arms)?.iter().enumerate() {
                 self.collect_anchors(v, &format!("{name}Variant{i}"))?;
             }
         }
@@ -701,9 +745,12 @@ impl Compiler {
             ));
         }
         let derive = "#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]\n";
-        if let Some(arms) = s.get("anyOf").and_then(Value::as_array) {
+        if s.get("const") == Some(&Value::Bool(false)) {
+            return Ok("crate::False".into());
+        }
+        if let Some(arms) = s.get("anyOf") {
             let mut code = format!("{derive}#[serde(untagged)]\npub enum {name} {{\n");
-            for (i, arm) in arms.iter().enumerate() {
+            for (i, arm) in any_of_branches(arms)?.iter().enumerate() {
                 let ty = self.ty(arm, &format!("{name}Variant{i}"))?;
                 code.push_str(&format!("Variant{i}({ty}),\n"));
             }
@@ -978,6 +1025,13 @@ fn validate_inner(
         }
         return Err(format!("{path}: no anyOf branch matched"));
     }
+    if let Some(expected) = s.get("const") {
+        return if v == expected {
+            Ok(())
+        } else {
+            Err(format!("{path}: expected {expected}"))
+        };
+    }
     let ts = types(s)?;
     if !ts.is_empty()
         && !ts.iter().any(|t| match t.as_str() {
@@ -1125,6 +1179,25 @@ mod tests {
             )
             .is_err()
         );
+    }
+
+    #[test]
+    fn disjoint_type_set_and_false_literal() {
+        let schema = json!({"anyOf":[{"type":["string","number","null"]},{"const":false}]});
+        for value in [json!("x"), json!(1), json!(0.5), Value::Null, json!(false)] {
+            assert!(validate(&schema, &value).is_ok(), "{value}");
+        }
+        for value in [json!(true), json!([]), json!({})] {
+            assert!(validate(&schema, &value).is_err(), "{value}");
+        }
+        for schema in [
+            json!({"anyOf":[{"type":["string","number","null"]},{"type":"integer"}]}),
+            json!({"anyOf":[{"const":false},{"type":"boolean"}]}),
+            json!({"anyOf":[{"type":["string","number"],"minimum":0},{"const":false}]}),
+            json!({"const":true}),
+        ] {
+            assert!(checked(&schema, "root", &mut vec![]).is_err(), "{schema}");
+        }
     }
 
     #[test]
