@@ -1,12 +1,25 @@
 # Contributing
 
-Install the pinned Rust toolchain, Node.js 22+, and `just`, then run:
+Install Rust with `rustup`, Node.js 22+, and mise. The Rust toolchain file pins the compiler and LLVM coverage tools; `mise.toml` pins `just`, `jq`, `cargo-llvm-cov`, and `cargo-crap`.
 
 ```sh
-just ci
+mise install
+mise exec -- just ci
 ```
 
 No live Rex server is needed for CI. `just verify`, `just live-test`, and `just inspect` are opt-in, read-only live checks.
+
+## Quality checks
+
+- `just lint` checks formatting and runs workspace Clippy with warnings treated as errors.
+- `just crap` reports Change Risk Anti-Patterns scores from workspace test coverage. `just crap-ci` fails on new functions above 30 or regressions against `.cargo-crap.json`. The baseline records existing debt; use `just crap-baseline` only to accept it deliberately, and review the diff. Generated bindings and integration test sources are not scored.
+- `just large-files` fails if a handwritten Rust file exceeds 30 KiB. The generated API export is exempt.
+
+`just ci` runs these checks alongside the offline tests and generated API reproducibility check. Coverage reports and logs are written under `tmp/`.
+
+## Module layout
+
+Keep `lib.rs` and `mod.rs` limited to module declarations, imports, and re-exports. Crate and module docs can stay there; put types, implementations, tests, and generated includes in named modules.
 
 ## Generated code
 

@@ -110,6 +110,34 @@ fn unsupported_composition_rejected() {
 }
 
 #[test]
+fn nullable_anchored_root_keeps_its_nullability_in_the_alias_and_references() {
+    let mut s = fixture();
+    s.help["methods"][0]["output_schema"] = json!({
+        "$anchor": "node",
+        "type": ["object", "null"],
+        "properties": {"child": {"$ref": "#node"}},
+        "required": ["child"]
+    });
+    let source = generate(&s).unwrap().source;
+    assert!(source.contains("pub type DemoRunResponse = Option<DemoRunResponseValue>;"));
+    assert!(source.contains("pub child: Option<Box<DemoRunResponseValue>>"));
+}
+
+#[test]
+fn unsupported_scalar_anchor_fails_before_emitting_an_undefined_rust_type() {
+    let mut s = fixture();
+    s.help["methods"][0]["output_schema"] = json!({
+        "type": "object",
+        "properties": {"target": {"$anchor": "text", "type": "string"}, "reference": {"$ref": "#text"}}
+    });
+    let error = generate(&s).err().unwrap();
+    assert!(
+        error.contains("text") && error.contains("object anchor"),
+        "{error}"
+    );
+}
+
+#[test]
 fn all_real_examples_validate() {
     let s: Snapshot = serde_json::from_str(include_str!("../../schema/snapshot.json")).unwrap();
     let contracts = s.methods().unwrap();

@@ -11,9 +11,4 @@ fn main() {
         .unwrap_or_else(|e| panic!("Rex schema incompatibility: {e}"));
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     fs::write(out.join("api.rs"), generated.source).unwrap();
-    fs::write(
-        out.join("manifest.json"),
-        serde_json::to_vec_pretty(&generated.manifest).unwrap(),
-    )
-    .unwrap();
 }

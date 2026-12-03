@@ -54,7 +54,7 @@ export function formatFile(path, { check = false } = {}) {
 
 function rustFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (['target', '.git', 'node_modules'].includes(entry.name)) return [];
+    if (['target', '.git', 'node_modules', 'tmp'].includes(entry.name)) return [];
     const path = join(directory, entry.name);
     if (entry.isDirectory()) return rustFiles(path);
     return entry.isFile() && entry.name.endsWith('.rs') ? [path] : [];

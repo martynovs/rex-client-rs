@@ -15837,11 +15837,11 @@ impl SessionAttachResponseViewWindowsItemLayersItemLayout {
 pub struct SessionAttachResponseViewWindowsItemLayersItemLayoutSplit {
     #[serde(rename = "after")]
     #[serde(deserialize_with = "crate::required")]
-    pub after: Box<SessionAttachResponseViewWindowsItemLayersItemLayout>,
+    pub after: Option<Box<SessionAttachResponseViewWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "before")]
     #[serde(deserialize_with = "crate::required")]
-    pub before: Box<SessionAttachResponseViewWindowsItemLayersItemLayout>,
+    pub before: Option<Box<SessionAttachResponseViewWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "direction")]
     #[serde(deserialize_with = "crate::required")]
@@ -15861,15 +15861,15 @@ pub struct SessionAttachResponseViewWindowsItemLayersItemLayoutSplit {
 
 impl SessionAttachResponseViewWindowsItemLayersItemLayoutSplit {
     pub fn new(
-        after: Box<SessionAttachResponseViewWindowsItemLayersItemLayout>,
-        before: Box<SessionAttachResponseViewWindowsItemLayersItemLayout>,
+        after: impl Into<Option<Box<SessionAttachResponseViewWindowsItemLayersItemLayout>>>,
+        before: impl Into<Option<Box<SessionAttachResponseViewWindowsItemLayersItemLayout>>>,
         direction: SessionAttachResponseViewWindowsItemLayersItemLayoutSplitDirection,
         ratio: f64,
         split_id: impl Into<Option<String>>,
     ) -> Self {
         Self {
-            after,
-            before,
+            after: after.into(),
+            before: before.into(),
             direction,
             ratio,
             split_id: split_id.into(),
@@ -16561,11 +16561,13 @@ impl SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout
 pub struct SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayoutSplit {
     #[serde(rename = "after")]
     #[serde(deserialize_with = "crate::required")]
-    pub after: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+    pub after:
+        Option<Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "before")]
     #[serde(deserialize_with = "crate::required")]
-    pub before: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+    pub before:
+        Option<Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "direction")]
     #[serde(deserialize_with = "crate::required")]
@@ -16586,15 +16588,23 @@ pub struct SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItem
 
 impl SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayoutSplit {
     pub fn new(
-        after: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
-        before: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+        after: impl Into<
+            Option<
+                Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+            >,
+        >,
+        before: impl Into<
+            Option<
+                Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+            >,
+        >,
         direction: SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayoutSplitDirection,
         ratio: f64,
         split_id: impl Into<Option<String>>,
     ) -> Self {
         Self {
-            after,
-            before,
+            after: after.into(),
+            before: before.into(),
             direction,
             ratio,
             split_id: split_id.into(),
@@ -17109,11 +17119,13 @@ impl SessionBootstrapResponseSelectedSessionViewWindowsItemLayersItemLayout {
 pub struct SessionBootstrapResponseSelectedSessionViewWindowsItemLayersItemLayoutSplit {
     #[serde(rename = "after")]
     #[serde(deserialize_with = "crate::required")]
-    pub after: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+    pub after:
+        Option<Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "before")]
     #[serde(deserialize_with = "crate::required")]
-    pub before: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+    pub before:
+        Option<Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "direction")]
     #[serde(deserialize_with = "crate::required")]
@@ -17134,15 +17146,23 @@ pub struct SessionBootstrapResponseSelectedSessionViewWindowsItemLayersItemLayou
 
 impl SessionBootstrapResponseSelectedSessionViewWindowsItemLayersItemLayoutSplit {
     pub fn new(
-        after: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
-        before: Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+        after: impl Into<
+            Option<
+                Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+            >,
+        >,
+        before: impl Into<
+            Option<
+                Box<SessionBootstrapResponseAttachedSessionsItemViewWindowsItemLayersItemLayout>,
+            >,
+        >,
         direction: SessionBootstrapResponseSelectedSessionViewWindowsItemLayersItemLayoutSplitDirection,
         ratio: f64,
         split_id: impl Into<Option<String>>,
     ) -> Self {
         Self {
-            after,
-            before,
+            after: after.into(),
+            before: before.into(),
             direction,
             ratio,
             split_id: split_id.into(),
@@ -21806,11 +21826,11 @@ impl SessionViewResponseWindowsItemLayersItemLayout {
 pub struct SessionViewResponseWindowsItemLayersItemLayoutSplit {
     #[serde(rename = "after")]
     #[serde(deserialize_with = "crate::required")]
-    pub after: Box<SessionViewResponseWindowsItemLayersItemLayout>,
+    pub after: Option<Box<SessionViewResponseWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "before")]
     #[serde(deserialize_with = "crate::required")]
-    pub before: Box<SessionViewResponseWindowsItemLayersItemLayout>,
+    pub before: Option<Box<SessionViewResponseWindowsItemLayersItemLayout>>,
 
     #[serde(rename = "direction")]
     #[serde(deserialize_with = "crate::required")]
@@ -21830,15 +21850,15 @@ pub struct SessionViewResponseWindowsItemLayersItemLayoutSplit {
 
 impl SessionViewResponseWindowsItemLayersItemLayoutSplit {
     pub fn new(
-        after: Box<SessionViewResponseWindowsItemLayersItemLayout>,
-        before: Box<SessionViewResponseWindowsItemLayersItemLayout>,
+        after: impl Into<Option<Box<SessionViewResponseWindowsItemLayersItemLayout>>>,
+        before: impl Into<Option<Box<SessionViewResponseWindowsItemLayersItemLayout>>>,
         direction: SessionViewResponseWindowsItemLayersItemLayoutSplitDirection,
         ratio: f64,
         split_id: impl Into<Option<String>>,
     ) -> Self {
         Self {
-            after,
-            before,
+            after: after.into(),
+            before: before.into(),
             direction,
             ratio,
             split_id: split_id.into(),

@@ -1,4 +1,7 @@
-# Development commands. Node.js 22+ and the pinned Rust toolchain are required.
+# Development commands. See CONTRIBUTING.md for tool requirements.
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+crap_args := "--lcov ./tmp/lcov.info --exclude 'generated/**' --exclude 'codegen/tests/**'"
 
 # List available commands.
 default:
@@ -33,8 +36,63 @@ test:
 clippy:
     cargo clippy --workspace --all-targets --locked -- -D warnings
 
+# Check formatting and run Clippy with warnings treated as errors.
+lint: fmt-check clippy
+
+# Reject handwritten Rust files over 30 KiB; generated bindings are exempt.
+large-files:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    oversized=$(find build.rs src codegen/src tests codegen/tests examples -type f -name '*.rs' -size +30720c -exec wc -lc {} +)
+    if [[ -n "$oversized" ]]; then
+        printf 'Rust files over 30 KiB (lines, bytes, path):\n%s\n' "$oversized" >&2
+        exit 1
+    fi
+
+# Report Change Risk Anti-Patterns scores for handwritten Rust code.
+crap: _collect-coverage
+    cargo crap {{ crap_args }} 2>&1 | tee ./tmp/crap.log
+
+# Reject new over-threshold functions and regressions against the baseline.
+crap-ci: _collect-coverage
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cargo crap {{ crap_args }} --baseline .cargo-crap.json --format json --output ./tmp/crap-delta.json 2>&1 | tee ./tmp/crap-ci.log
+    threshold=$(awk -F ' *= *' '$1 == "threshold" { print $2 }' .cargo-crap.toml)
+    jq -e --argjson threshold "$threshold" '
+        if (.diagnostics.matched_files // 0) == 0 or (.entries | length) == 0 then error("No covered source in CRAP report") else
+            [.entries[] | select(.status == "regressed" or (.status == "new" and .crap > $threshold))]
+            | if length == 0 then "CRAP gate passed" else .[] | halt_error(1) end
+        end
+    ' ./tmp/crap-delta.json
+
+# Snapshot existing over-threshold functions only. Review any baseline diff.
+crap-baseline: _collect-coverage
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cargo crap {{ crap_args }} --format json --output ./tmp/crap-full.json 2>&1 | tee ./tmp/crap-baseline.log
+    threshold=$(awk -F ' *= *' '$1 == "threshold" { print $2 }' .cargo-crap.toml)
+    jq -e --argjson threshold "$threshold" --arg prefix "$PWD/" '
+        if (.diagnostics.matched_files // 0) == 0 or (.entries | length) == 0 then error("No covered source in CRAP report") else
+            .entries |= (map(select(.crap > $threshold)) | map(.file |= ltrimstr($prefix)))
+            | .diagnostics.source_only.examples |= map(ltrimstr($prefix))
+            | .diagnostics.lcov_only.examples |= map(ltrimstr($prefix))
+        end
+    ' ./tmp/crap-full.json > ./tmp/crap-baseline.json
+    mv ./tmp/crap-baseline.json .cargo-crap.json
+
 # Run all checks used in CI. No live Rex server is needed.
-ci: fmt-check generate-check clippy test
+ci: lint generate-check test large-files crap-ci
+
+[private]
+_collect-coverage:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p ./tmp
+    # Use the pinned toolchain's LLVM tools even if Homebrew Rust is first on PATH.
+    toolchain=$(rustup show active-toolchain | cut -d ' ' -f 1)
+    export CARGO_LLVM_COV_TARGET_DIR="$PWD/tmp/llvm-cov-target"
+    rustup run "$toolchain" cargo llvm-cov --workspace --locked --include-build-script --lcov --output-path ./tmp/lcov.info 2>&1 | tee ./tmp/llvm-cov.log
 
 # Capture a live server's schema into a candidate, leaving the baseline unchanged.
 capture:

@@ -95,6 +95,26 @@ fn terminal_environment_values_round_trip_without_accepting_true() {
 }
 
 #[test]
+fn recursive_layout_children_accept_null_but_must_be_present() {
+    use serde_json::json;
+
+    let wire = json!({
+        "split_id": null, "direction": "horizontal", "ratio": 0.5,
+        "before": null, "after": {"rect": [0.5, 0.0, 0.5, 1.0]}
+    });
+    let split: api::SessionViewResponseWindowsItemLayersItemLayoutSplit =
+        serde_json::from_value(wire.clone()).unwrap();
+    assert_eq!(serde_json::to_value(split).unwrap(), wire);
+
+    let mut missing = wire;
+    missing.as_object_mut().unwrap().remove("before");
+    assert!(
+        serde_json::from_value::<api::SessionViewResponseWindowsItemLayersItemLayoutSplit>(missing)
+            .is_err()
+    );
+}
+
+#[test]
 fn terminal_format_is_an_enum_and_text_input_is_typed() {
     let args = api::RexFormatRequestArgs::new()
         .with_format(TerminalFormat::Vt)

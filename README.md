@@ -69,14 +69,14 @@ Passing a block ID where a session ID is required fails at compile time. JSON se
 
 ## Development
 
-Requirements: the pinned Rust toolchain, **Node.js 22+**, and [just](https://github.com/casey/just). JavaScript tooling uses only Node's standard library; no npm install is needed.
+Requirements: the pinned Rust toolchain, **Node.js 22+**, and the development tools pinned in `mise.toml`. See [Contributing](CONTRIBUTING.md) for setup. JavaScript tooling uses only Node's standard library; no npm install is needed.
 
 ```sh
 just                 # list commands
 just build           # build client and generator
 just fmt             # rustfmt + item/field-attribute spacing
 just generate        # regenerate the inspectable API
-just ci              # formatting, generated-code check, Clippy, Rust + JS tests
+just ci              # lint, generated-code check, Rust + JS tests, CRAP, file-size check
 ```
 
 Normal builds and offline tests do not require a running Rex server. Live commands are explicit and read-only:

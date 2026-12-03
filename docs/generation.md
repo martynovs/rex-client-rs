@@ -7,12 +7,20 @@ Current snapshot: **Rex Server `1.0.0-preview.1`, API 31**. Generates **107 meth
 ## Layout
 
 ```text
-codegen/src/lib.rs           Schema compiler, runtime validator, drift checker
+codegen/src/lib.rs           Compiler module declarations and re-exports
+codegen/src/snapshot.rs      Snapshot discovery and drift checker
+codegen/src/compiler.rs      Rust API generation
+codegen/src/schema.rs        Supported schema subset and runtime validator
 codegen/src/main.rs          Standalone offline generator executable
 codegen/tests/               Generator and compatibility tests
 schema/snapshot.json        Pinned server metadata + /api/help + block_creator.list
 build.rs                    Automatic offline generation on cargo build
-src/lib.rs                  Native async WebSocket control transport/client
+src/lib.rs                  Client module declarations and re-exports
+src/api.rs                  Includes the generated API
+src/client.rs               Public typed client and contract adapter
+src/wire.rs                 Wire types, traits, and pinned schema artifacts
+src/connection.rs           WebSocket dispatcher and reconnect loop
+src/discovery.rs             Live contract verification and capture
 src/bin/codegen.rs           Capture/check/promote/generate/verify workflow
 examples/inspect.rs          Read-only concurrent typed calls
 generated/api.rs             Inspectable generated API copy (not edited manually)
@@ -138,7 +146,7 @@ Both root and standalone generation report unsupported constructs before writing
 
 - `api::methods::SessionCreate`, `SessionAttach`, `SessionDestroy`, etc.
 - `api::methods::RexPorts`, `...Write`, `...Process`, etc.
-- Request/response structs, nested objects, map values, enums, disjoint unions, recursive anchored nodes.
+- Request/response structs, nested objects, map values, enums, disjoint unions, and recursive object anchors. A reference to a nullable object anchor is `Option<Box<T>>`; a required reference must still be present on the wire.
 - Typed `Client` methods (`server_version()`, `session_list()`, `session_attach(&request)`, `terminal_ports(&request)`, etc.).
 - Generated `new(...)` constructors requiring all required fields, `Default` where nothing is required, and typed `with_*` / `without_*` setters for optional fields.
 - `api::flavors::RexShell`, `RexDial`, etc., with typed options.
@@ -172,7 +180,7 @@ The manifest is written beside it as `generated/api.rs.manifest.json`.
 - Defaults are annotations, **not automatically filled** into requests. Missing fields remain absent.
 - Free-text `validation_notes` are not executable schemas. Rules such as “send exactly one of these IDs” are still enforced by Rex; the generator does not pretend to infer business rules from prose.
 
-Supported schema subset is explicit in `codegen/src/lib.rs`. New `oneOf`, `allOf`, patterns, different formats, boolean schemas, unsupported type unions, etc. cause an actionable error rather than a fallback. Extend the compiler/validator together and add tests when Rex introduces a new construct.
+Supported schema subset is explicit in `codegen/src/schema.rs`. New `oneOf`, `allOf`, patterns, different formats, boolean schemas, unsupported type unions, etc. cause an actionable error rather than a fallback. Extend the compiler/validator together and add tests when Rex introduces a new construct.
 
 ## Semantic wrappers and open enums
 

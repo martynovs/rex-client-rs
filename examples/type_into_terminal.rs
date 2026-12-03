@@ -18,7 +18,7 @@ use rex_native_client::{
     BlockId, Client, Endpoint, Field, SessionId, TerminalFormat,
     api::{
         RexBlobReadRequest, RexBlobReadRequestArgs, RexFormatRequest, RexFormatRequestArgs,
-        RexWriteRequest, RexWriteRequestArgs,
+        RexWriteRequest, RexWriteRequestArgs, SessionAttachRequest,
     },
 };
 use std::time::{Duration, Instant};
@@ -69,6 +69,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let client = Client::connect(Endpoint::local()?).await?;
+    // Rex requires this connection to attach before it can call block methods.
+    client
+        .session_attach(&SessionAttachRequest::new(&session))
+        .await?;
 
     let read = RexFormatRequest::new(
         RexFormatRequestArgs::new()

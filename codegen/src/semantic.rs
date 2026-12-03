@@ -68,7 +68,9 @@ pub(super) fn refine(
         "uid" => Some("crate::Uid"),
         "pid" => Some("crate::Pid"),
         // Principal.user_id is a Tailscale STRING, not an OS UID.
-        "user_id" if super::types(schema)?.iter().any(|t| t == "integer") => Some("crate::Uid"),
+        "user_id" if super::schema::types(schema)?.iter().any(|t| t == "integer") => {
+            Some("crate::Uid")
+        }
         _ => None,
     };
     if let Some(wrapper) = numeric {
@@ -77,7 +79,7 @@ pub(super) fn refine(
 
     if key == "format"
         && schema.get("enum").is_none()
-        && super::types(schema)?.iter().any(|t| t == "string")
+        && super::schema::types(schema)?.iter().any(|t| t == "string")
     {
         // Rex documents text/html/vt in prose only. Accept it solely beside the terminal
         // `format` method's own options; any other string `format` needs a reviewed rule.
